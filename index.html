@@ -1,363 +1,242 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Auge Taberna Criolla</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auge · Taberna criolla en el Mirador de Carmen Alto, Arequipa</title>
+<meta name="description" content="Cocina arequipeña, coctelería de la casa y vista al Misti desde el Mirador de Carmen Alto, Cayma. Reserva tu mesa por WhatsApp.">
+<meta name="theme-color" content="#0B2438">
+<meta property="og:title" content="Auge · Taberna criolla">
+<meta property="og:description" content="Donde todo se vuelve pleno. Mirador de Carmen Alto, Cayma – Arequipa.">
+<meta property="og:image" content="assets/img/portada-ancha.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  /* ===== Colores de marca: cámbialos aquí para igualar tu logo ===== */
-  :root{
-    --negro:#0e2f4b;      /* azul de la carta (fondo principal) */
-    --vino:#0a2338;       /* azul más profundo para bloques */
-    --dorado:#f4efe3;     /* blanco hueso (acentos) */
-    --crema:#f4efe3;
-    --blanco:#fbfaf6;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:'Lora',serif;font-weight:400;background:var(--negro);color:var(--blanco);line-height:1.75;font-size:15px}
-  a{color:inherit;text-decoration:none}
-  h1,h2{font-family:'IM Fell English SC',serif;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.03em}
-  /* textura de papel como en la carta */
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.07;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-  /* Fotos: reemplaza "--img:url('...')" por la ruta de tus fotos.
-     Mientras no haya foto se ve un fondo de color con el nombre de la foto que va ahí. */
-  .foto{position:relative;background-size:cover;background-position:center;overflow:hidden;
-    background-image:var(--img,none),radial-gradient(circle at 50% 45%,#16406a 0%,#0e2f4b 60%,#0a2338 100%)}
-  .foto[data-ph]::after{content:"Foto: " attr(data-ph);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    font-family:'Lora';font-style:italic;color:rgba(244,239,227,.45);font-size:1.1rem;text-align:center;white-space:nowrap}
-
-  /* Navegación flotante */
-  /* Menú superior: transparente, se esconde al bajar y reaparece suave al subir */
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-    padding:22px 5%;background:transparent;transition:transform .5s ease,background .5s ease,padding .5s ease,opacity .5s ease}
-  nav .pill{padding:6px 16px;font-size:.6rem;opacity:.85}
-  .nav-der{display:flex;align-items:center;gap:22px}
-  .nav-carta{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;opacity:.8;border-bottom:1px solid rgba(244,239,227,.35);padding-bottom:2px;transition:.3s}
-  .nav-carta:hover{opacity:1;color:var(--crema);border-color:var(--crema)}
-  nav.oculto{transform:translateY(-100%);opacity:0}
-  nav.suave{background:linear-gradient(to bottom,rgba(10,35,56,.6),transparent);padding:14px 5%}
-  .marca svg{height:28px;opacity:.9;width:auto;display:block}
-  nav ul{display:flex;gap:30px;list-style:none}
-  nav ul a{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;opacity:.6;transition:.3s}
-  nav ul a:hover{opacity:1;color:var(--dorado)}
-
-  .pill{display:inline-block;border:1px solid currentColor;border-radius:40px;padding:8px 20px;font-size:.66rem;
-    letter-spacing:.2em;text-transform:uppercase;font-weight:500;transition:.3s;background:none;color:inherit;cursor:pointer;font-family:'Lora'}
-  .pill:hover{background:var(--dorado);border-color:var(--dorado);color:var(--negro)}
-  .pill.solid{background:rgba(10,35,56,.75);border-color:transparent;color:var(--blanco);backdrop-filter:blur(6px)}
-
-  /* Portada */
-  .hero{height:82vh;min-height:460px;max-height:820px}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,35,56,.7),transparent 28%,transparent 70%,var(--negro));z-index:1}
-
-
-  /* Carta en ventana completa */
-  .carta-modal{position:fixed;inset:0;z-index:100;background:rgba(14,47,75,.98);backdrop-filter:blur(8px);overflow-y:auto;
-    opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
-  .carta-modal.abierta{opacity:1;visibility:visible;transform:none}
-  .carta-modal .bloque{padding:90px 24px 80px}
-  .cerrar{position:fixed;top:20px;right:24px;z-index:101;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,239,227,.4);
-    background:none;color:var(--crema);font-size:1.3rem;cursor:pointer;transition:.3s}
-  .cerrar:hover{background:var(--crema);color:var(--negro)}
-  body.sin-scroll{overflow:hidden}
-
-  .hero{--img:url('fotos/portada-ancha.jpg')}
-  .hero-video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-  /* Menú navideño */
-  .navidad{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(160deg,#0b4250,#0d3a52);color:var(--crema)}
-  .navidad .foto{min-height:100%;aspect-ratio:auto}
-  .navidad .txt{padding:8% 10%}
-  .navidad small{display:block;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin-bottom:14px}
-  .navidad h2{font-size:clamp(2.6rem,5vw,4.2rem);margin-bottom:20px}
-  .navidad>.txt>p{max-width:460px;margin-bottom:28px;opacity:.9}
-  .nav-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:34px}
-  .nav-lista h4{font-family:'IM Fell English SC',serif;font-weight:400;font-size:1.15rem;letter-spacing:.05em;margin-bottom:6px}
-  .nav-lista p{font-style:italic;font-size:.88rem;line-height:1.7;opacity:.85}
-  /* Intro */
-  .intro{text-align:center;padding:130px 24px 150px;max-width:900px;margin:0 auto}
-  .intro h1{font-size:clamp(3rem,8vw,6.2rem);color:var(--crema)}
-  .intro p{max-width:640px;margin:34px auto 0;opacity:.8}
-
-  /* Grilla de fotos */
-  .grid{display:grid;grid-template-columns:repeat(4,1fr)}
-  .grid .foto{aspect-ratio:3/4;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12%}
-  .grid .foto .pill{position:relative;z-index:2}
-  .grid .foto[data-ph]::after{top:42%}
-  .grid .foto{transition:filter .5s}
-  .grid .foto:hover{filter:brightness(1.15)}
-
-  /* Bloques de texto grandes */
-  .bloque{text-align:center;padding:140px 24px;max-width:980px;margin:0 auto}
-  .bloque h2{font-size:clamp(3rem,8vw,6rem);color:var(--crema)}
-  .bloque p{max-width:700px;margin:34px auto 30px;opacity:.8}
-
-  /* Carta */
-  .tabs{display:flex;justify-content:center;gap:12px;margin:10px 0 60px;flex-wrap:wrap}
-  .tab.on{background:var(--crema);color:var(--negro);border-color:var(--crema)}
-  .platos{display:grid;grid-template-columns:1fr 1fr;gap:34px 80px;max-width:900px;margin:0 auto;text-align:left}
-  .platos[hidden]{display:none}
-  .plato{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
-  .plato h3{font-family:'Lora';font-weight:500;font-size:1.1rem;letter-spacing:.01em;text-transform:uppercase}
-  .plato i{flex:1;border-bottom:2px dotted rgba(244,239,227,.45);transform:translateY(-4px)}
-  .plato b{font-weight:500;color:var(--blanco)}
-  .plato p{flex-basis:100%;margin:2px 0 0;font-style:italic;font-size:.85rem;opacity:.6;max-width:none}
-
-  /* Bloques partidos */
-  .split{display:grid;grid-template-columns:1fr 1fr;min-height:62vh;max-height:680px}
-  .split .txt{display:flex;flex-direction:column;justify-content:center;padding:10% 12%}
-  .split h2{font-size:clamp(2.8rem,5.5vw,4.6rem);margin-bottom:28px}
-  .split p{max-width:420px;margin-bottom:30px}
-  .vino{background:var(--vino);color:var(--crema)}
-  .crema .pill:hover{background:var(--crema);border-color:var(--crema);color:var(--negro)}
-  .crema{background:linear-gradient(165deg,#0a2338 0%,#123a5c 65%,#1d4a6e 100%);color:var(--crema)}
-  .split .pill{align-self:flex-start}
-
-  /* Reservas */
-  .reservas{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:56px;align-items:start;padding:130px 6%}
-  .reservas .foto{aspect-ratio:4/5;max-height:460px;border-radius:10px}
-  .reservas h3,.contacto h4{font-size:.68rem;letter-spacing:.25em;font-weight:500;text-transform:uppercase;color:var(--dorado);margin-bottom:18px}
-  .reservas>div>p{opacity:.8;margin-bottom:26px;font-size:.92rem}
-  label{display:block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
-  input,select,textarea{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(243,236,219,.25);color:var(--blanco);
-    font-family:'Lora';font-size:.95rem;padding:6px 0;margin-bottom:20px;outline:none;transition:.3s}
-  input:focus,select:focus,textarea:focus{border-color:var(--dorado)}
-  select option{background:var(--negro)}
-  input::-webkit-calendar-picker-indicator{filter:invert(1)}
-  .fila{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  form .pill{margin-top:6px;padding:12px 30px}
-  .contacto{text-align:center;font-size:.9rem;line-height:1.9}
-  .contacto div{margin-bottom:34px;opacity:.85}
-
-  footer{overflow:hidden;text-align:center;padding-top:40px}
-  footer .gigante{display:block;width:70%;max-width:900px;margin:0 auto -1.5%}
-  footer .gigante svg{width:100%;height:auto;display:block}
-  .redes{display:flex;justify-content:center;gap:12px;margin:0 0 70px}
-  footer small{display:block;font-size:.7rem;opacity:.4;letter-spacing:.15em;padding:30px 0;background:var(--negro);position:relative;z-index:2}
-
-  .wsp{position:fixed;right:22px;top:50%;width:46px;height:46px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:.3s}
-  .wsp:hover{transform:scale(1.1)}
-
-  .rev{opacity:0;transform:translateY(36px);transition:1.1s cubic-bezier(.2,.7,.2,1)}
-  .rev.in{opacity:1;transform:none}
-
-  @media(max-width:860px){
-    nav ul{display:none}
-    .split,.platos,.reservas{grid-template-columns:1fr}
-    .grid{grid-template-columns:1fr 1fr}
-    .hero{height:62vh;min-height:380px}
-    .split{max-height:none}
-    .split .foto{min-height:0;aspect-ratio:4/3}
-    .reservas .foto{display:none}
-    .redes{flex-wrap:wrap;padding:0 16px;gap:8px}
-    .redes .pill{padding:7px 14px;font-size:.58rem;white-space:nowrap}
-    .intro{padding:80px 22px 90px}
-    .bloque{padding:80px 20px}
-    .hero{--img:url('fotos/portada.jpg')}
-    .split h2,.navidad h2{font-size:2.4rem}
-    .hero-video{display:block}
-    .navidad{grid-template-columns:1fr}
-    .navidad .foto{aspect-ratio:4/3}
-    .navidad .txt{padding:60px 7%}
-    .nav-lista{grid-template-columns:1fr;gap:16px}
-    .split.inv .txt{order:2}
-    .reservas{padding:90px 7%}
-  }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/portada-ancha.webp" media="(min-width: 768px)">
+<link rel="stylesheet" href="styles.css?v=20261218">
+<script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute"><symbol id="logo" viewBox="18 62 1371 736"><path fill="#fbfaf6" fill-rule="evenodd" d="M875,794C873,794 867,794 860,793C812,788 785,779 762,758C758,755 752,750 750,748C730,733 727,701 744,684C749,679 767,664 771,660C783,653 827,631 836,629C856,624 856,639 835,656C824,666 822,669 814,680C808,690 806,696 808,704C811,718 825,726 849,730C881,734 920,727 940,714C950,708 960,692 963,678C968,652 956,632 929,621C916,616 908,610 899,597C895,592 890,587 888,585C886,583 875,579 864,574C837,563 831,559 816,540C802,523 797,510 793,485C791,469 791,469 792,457C796,431 798,426 809,409C813,401 819,394 825,387C837,376 860,355 871,349C884,340 912,326 924,321C966,307 997,298 1011,296C1019,295 1028,296 1032,299C1038,302 1040,312 1037,321C1034,328 1023,346 1016,353C1004,367 1004,377 1017,390C1025,397 1027,401 1030,414C1035,434 1036,451 1034,472C1032,501 1030,507 1021,523C1013,537 990,560 977,568C962,578 963,583 986,598C998,606 1010,617 1014,625C1019,633 1026,652 1027,661C1030,677 1029,706 1024,724C1022,732 1015,746 1008,753C992,771 964,786 938,790C922,793 886,796 875,794ZM60,620C41,616 26,606 23,596C21,587 22,571 28,542C37,498 39,490 46,464C48,457 52,444 54,435C56,425 59,414 61,408C64,401 67,393 68,389C69,385 72,378 74,374C78,363 87,344 91,333C93,328 97,319 99,314C106,299 112,284 117,271C119,265 123,255 126,250C131,239 141,215 144,203C148,190 162,161 169,150C172,147 177,137 181,129C191,109 195,105 219,97C225,95 234,92 238,90C263,79 291,73 332,68C346,66 350,67 353,71C358,77 355,85 343,98C330,112 323,127 323,142C323,152 325,161 332,181C337,198 342,216 351,249C353,259 357,274 360,282C365,297 369,314 375,337C381,360 384,367 393,373C401,379 405,384 408,391C411,397 411,400 407,424C404,446 404,446 418,475C425,488 433,503 436,508C448,527 452,537 457,562C460,576 461,591 459,596C458,599 454,603 450,605C447,607 431,607 422,605C414,603 394,595 388,592C378,586 363,569 356,554C354,551 344,518 340,502C336,485 334,480 328,474C320,465 318,464 299,465C260,466 251,466 235,462C227,460 217,458 213,457C208,455 201,453 197,452C193,452 185,449 178,447C161,442 150,444 144,453C141,458 134,482 131,498C129,512 129,515 128,558L128,604L125,609C122,614 117,618 108,620C102,621 67,621 60,620ZM1198,602C1180,601 1159,595 1146,588C1141,586 1136,583 1134,582C1128,579 1115,564 1111,556C1109,551 1107,547 1107,546C1107,545 1105,540 1102,533C1092,509 1084,470 1085,446C1087,404 1099,375 1124,352C1133,344 1142,338 1159,331C1165,328 1177,323 1186,319C1194,316 1203,312 1206,311C1223,305 1252,308 1276,318C1301,327 1301,327 1324,353C1334,366 1336,368 1340,378C1344,393 1351,399 1365,403C1383,408 1389,414 1385,421C1382,426 1362,434 1342,439C1335,441 1325,443 1320,445C1309,448 1297,451 1284,452C1273,452 1239,456 1237,457C1236,457 1227,457 1216,458C1164,461 1158,464 1159,488C1160,505 1163,512 1173,527C1180,539 1191,546 1208,552C1217,555 1246,554 1256,551C1277,544 1288,536 1300,518C1310,505 1316,502 1321,508C1330,518 1322,550 1307,565C1295,577 1275,589 1260,594C1241,600 1213,603 1198,602ZM746,595C738,592 722,577 710,563C705,555 702,553 697,552C689,551 686,553 677,562C667,571 658,578 652,580C650,581 642,584 634,586L620,589L600,589C580,589 579,589 563,586C553,584 543,581 540,579C518,569 505,550 492,512C482,484 477,450 478,429C479,424 479,415 480,408C481,402 481,390 482,382C483,366 486,355 491,346C499,331 509,323 523,322C536,321 544,326 549,338C556,353 557,368 551,401C545,436 547,474 557,492C560,499 572,513 577,516C594,527 618,523 634,506C642,497 651,478 656,458C663,435 663,436 664,394C665,348 666,340 672,326C676,318 679,313 683,311C687,309 697,310 703,312C710,315 721,324 725,330C728,336 731,354 731,364C730,374 732,439 733,447C734,451 736,460 739,467C743,481 749,504 753,523C754,528 758,540 761,549C769,575 771,587 765,591C760,596 754,597 746,595ZM925,525C941,523 956,514 964,503C975,488 985,461 985,446C985,423 976,390 966,380C961,374 951,372 938,376C929,378 907,389 900,396C896,399 890,404 887,407C878,415 868,427 865,435C862,440 862,443 861,455C859,482 865,499 880,513C889,522 894,523 916,526C916,526 920,526 925,525ZM1215,403C1224,403 1232,402 1233,402C1234,401 1243,401 1252,400C1281,398 1292,395 1296,389C1305,375 1284,358 1255,356C1244,356 1227,357 1219,360C1204,365 1182,381 1177,389C1175,393 1176,397 1178,400C1181,404 1184,405 1192,404C1196,404 1206,404 1215,403ZM293,384C300,381 303,376 304,367C304,358 297,323 292,305C284,283 280,266 278,253C275,223 266,200 255,189C247,183 239,183 231,189C221,197 203,231 187,270C177,296 171,310 164,328C150,362 154,377 178,384C186,386 220,387 262,387C288,387 289,386 293,384Z"/></symbol></svg>
 
-<nav>
-  <a href="#" class="marca" aria-label="Auge"><svg viewBox="18 62 1371 736"><use href="#logo"/></svg></a>
-  <ul>
-    <li><a href="#nosotros">Nosotros</a></li>
-        <li><a href="#navidad">Navidad</a></li>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="18 62 1371 736"><path fill="currentColor" fill-rule="evenodd" d="M875,794C873,794 867,794 860,793C812,788 785,779 762,758C758,755 752,750 750,748C730,733 727,701 744,684C749,679 767,664 771,660C783,653 827,631 836,629C856,624 856,639 835,656C824,666 822,669 814,680C808,690 806,696 808,704C811,718 825,726 849,730C881,734 920,727 940,714C950,708 960,692 963,678C968,652 956,632 929,621C916,616 908,610 899,597C895,592 890,587 888,585C886,583 875,579 864,574C837,563 831,559 816,540C802,523 797,510 793,485C791,469 791,469 792,457C796,431 798,426 809,409C813,401 819,394 825,387C837,376 860,355 871,349C884,340 912,326 924,321C966,307 997,298 1011,296C1019,295 1028,296 1032,299C1038,302 1040,312 1037,321C1034,328 1023,346 1016,353C1004,367 1004,377 1017,390C1025,397 1027,401 1030,414C1035,434 1036,451 1034,472C1032,501 1030,507 1021,523C1013,537 990,560 977,568C962,578 963,583 986,598C998,606 1010,617 1014,625C1019,633 1026,652 1027,661C1030,677 1029,706 1024,724C1022,732 1015,746 1008,753C992,771 964,786 938,790C922,793 886,796 875,794ZM60,620C41,616 26,606 23,596C21,587 22,571 28,542C37,498 39,490 46,464C48,457 52,444 54,435C56,425 59,414 61,408C64,401 67,393 68,389C69,385 72,378 74,374C78,363 87,344 91,333C93,328 97,319 99,314C106,299 112,284 117,271C119,265 123,255 126,250C131,239 141,215 144,203C148,190 162,161 169,150C172,147 177,137 181,129C191,109 195,105 219,97C225,95 234,92 238,90C263,79 291,73 332,68C346,66 350,67 353,71C358,77 355,85 343,98C330,112 323,127 323,142C323,152 325,161 332,181C337,198 342,216 351,249C353,259 357,274 360,282C365,297 369,314 375,337C381,360 384,367 393,373C401,379 405,384 408,391C411,397 411,400 407,424C404,446 404,446 418,475C425,488 433,503 436,508C448,527 452,537 457,562C460,576 461,591 459,596C458,599 454,603 450,605C447,607 431,607 422,605C414,603 394,595 388,592C378,586 363,569 356,554C354,551 344,518 340,502C336,485 334,480 328,474C320,465 318,464 299,465C260,466 251,466 235,462C227,460 217,458 213,457C208,455 201,453 197,452C193,452 185,449 178,447C161,442 150,444 144,453C141,458 134,482 131,498C129,512 129,515 128,558L128,604L125,609C122,614 117,618 108,620C102,621 67,621 60,620ZM1198,602C1180,601 1159,595 1146,588C1141,586 1136,583 1134,582C1128,579 1115,564 1111,556C1109,551 1107,547 1107,546C1107,545 1105,540 1102,533C1092,509 1084,470 1085,446C1087,404 1099,375 1124,352C1133,344 1142,338 1159,331C1165,328 1177,323 1186,319C1194,316 1203,312 1206,311C1223,305 1252,308 1276,318C1301,327 1301,327 1324,353C1334,366 1336,368 1340,378C1344,393 1351,399 1365,403C1383,408 1389,414 1385,421C1382,426 1362,434 1342,439C1335,441 1325,443 1320,445C1309,448 1297,451 1284,452C1273,452 1239,456 1237,457C1236,457 1227,457 1216,458C1164,461 1158,464 1159,488C1160,505 1163,512 1173,527C1180,539 1191,546 1208,552C1217,555 1246,554 1256,551C1277,544 1288,536 1300,518C1310,505 1316,502 1321,508C1330,518 1322,550 1307,565C1295,577 1275,589 1260,594C1241,600 1213,603 1198,602ZM746,595C738,592 722,577 710,563C705,555 702,553 697,552C689,551 686,553 677,562C667,571 658,578 652,580C650,581 642,584 634,586L620,589L600,589C580,589 579,589 563,586C553,584 543,581 540,579C518,569 505,550 492,512C482,484 477,450 478,429C479,424 479,415 480,408C481,402 481,390 482,382C483,366 486,355 491,346C499,331 509,323 523,322C536,321 544,326 549,338C556,353 557,368 551,401C545,436 547,474 557,492C560,499 572,513 577,516C594,527 618,523 634,506C642,497 651,478 656,458C663,435 663,436 664,394C665,348 666,340 672,326C676,318 679,313 683,311C687,309 697,310 703,312C710,315 721,324 725,330C728,336 731,354 731,364C730,374 732,439 733,447C734,451 736,460 739,467C743,481 749,504 753,523C754,528 758,540 761,549C769,575 771,587 765,591C760,596 754,597 746,595ZM925,525C941,523 956,514 964,503C975,488 985,461 985,446C985,423 976,390 966,380C961,374 951,372 938,376C929,378 907,389 900,396C896,399 890,404 887,407C878,415 868,427 865,435C862,440 862,443 861,455C859,482 865,499 880,513C889,522 894,523 916,526C916,526 920,526 925,525ZM1215,403C1224,403 1232,402 1233,402C1234,401 1243,401 1252,400C1281,398 1292,395 1296,389C1305,375 1284,358 1255,356C1244,356 1227,357 1219,360C1204,365 1182,381 1177,389C1175,393 1176,397 1178,400C1181,404 1184,405 1192,404C1196,404 1206,404 1215,403ZM293,384C300,381 303,376 304,367C304,358 297,323 292,305C284,283 280,266 278,253C275,223 266,200 255,189C247,183 239,183 231,189C221,197 203,231 187,270C177,296 171,310 164,328C150,362 154,377 178,384C186,386 220,387 262,387C288,387 289,386 293,384Z"/></symbol>
+  <symbol id="ico-wsp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12C24 5.4 18.6 0 12 0"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="splash" id="splash" aria-hidden="true">
+  <svg viewBox="18 62 1371 736"><use href="#logo"/></svg>
+  <small>Taberna criolla · Arequipa</small>
+</div>
+
+<!-- ============ Navegación ============ -->
+<header class="nav" id="nav">
+  <a href="#inicio" class="nav-logo" aria-label="Auge, inicio"><svg viewBox="18 62 1371 736"><use href="#logo"/></svg></a>
+  <ul class="nav-links">
+    <li><a href="#casa">La casa</a></li>
+    <li><a href="#platos">Platos</a></li>
     <li><a href="#mirador">Mirador</a></li>
+    <li><a href="#navidad">Navidad</a></li>
     <li><a href="#reservas">Contacto</a></li>
   </ul>
-  <div class="nav-der"><a href="#carta" class="nav-carta">Ver carta</a><a href="#reservas" class="pill">Reservar</a></div>
-</nav>
-
-<!-- PORTADA: pon tu mejor foto de plato -->
-<div class="foto hero">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="fotos/portada.jpg"><source src="fotos/portada.mp4" type="video/mp4"></video>
-</div>
-
-<section class="intro" id="nosotros">
-  <h1 class="rev">Donde todo<br>se vuelve pleno</h1>
-  <p class="rev">AUGE es una taberna criolla en el Mirador de Carmen Alto, con Arequipa y el Misti de fondo. Sabores arequipeños, buena coctelería y la mejor vista para compartir en familia y con amigos.</p>
-</section>
-
-<div class="grid">
-  <a href="#carta" class="foto" data-ph="costillar" style="--img:url('fotos/costillar.jpg')"><span class="pill solid">Carta</span></a>
-  <a href="#mirador" class="foto" data-ph="vista desde el mirador" style="--img:url('fotos/mirador.jpg')"><span class="pill solid">El mirador</span></a>
-  <div class="foto" data-ph="ceviche" style="--img:url('fotos/ceviche.jpg')"></div>
-  <div class="foto" data-ph="cócteles" style="--img:url('fotos/cocteles.jpg')"></div>
-</div>
-
-<div class="carta-modal" id="carta" role="dialog" aria-label="Carta">
-<button class="cerrar" aria-label="Cerrar carta">✕</button>
-<section class="bloque">
-  <h2 class="rev">La carta</h2>
-  <p class="rev">Cocina arequipeña, piqueos para compartir y coctelería de la casa.</p>
-  <div class="tabs">
-    <button class="pill tab on" data-t="entradas">Entradas y piqueos</button>
-    <button class="pill tab" data-t="fondos">Platos de fondo</button>
-    <button class="pill tab" data-t="ninos">Menú niños</button>
-    <button class="pill tab" data-t="postres">Postres</button>
-    <button class="pill tab" data-t="cocteles">Coctelería</button>
-    <button class="pill tab" data-t="bebidas">Bebidas</button>
-    <button class="pill tab" data-t="botellas">Botellas</button>
+  <div class="nav-actions">
+    <a href="#carta" class="nav-carta" data-carta>Ver carta</a>
+    <a href="#reservas" class="btn btn-primary btn-sm">Reservar</a>
   </div>
-  <div class="platos" id="entradas"><div class="plato"><h3>Escribano</h3><i></i><b>S/22.00</b></div><div class="plato"><h3>Soltero de queso</h3><i></i><b>S/35.00</b></div><div class="plato"><h3>Mote de habas</h3><i></i><b>S/17.00</b></div><div class="plato"><h3>Ocopa arequipeña</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Piqueo arequipeño</h3><i></i><b>S/55.00</b><p>Rocoto relleno, pastel de papa, ocopa y zarza de patitas.</p></div><div class="plato"><h3>Piqueo de chancho al horno</h3><i></i><b>S/68.00</b><p>Con camote y papa andina.</p></div><div class="plato"><h3>Piqueo Auge</h3><i></i><b>S/92.00</b><p>Seco de cordero, trozos de chicharrón, soltero de queso y 4 aperitivos de la casa.</p></div></div>
-  <div class="platos" id="fondos" hidden><div class="plato"><h3>Costillar de cordero</h3><i></i><b>S/49.00</b></div><div class="plato"><h3>Chicharrón de chancho</h3><i></i><b>S/48.00</b></div><div class="plato"><h3>Rocoto con pastel de papa</h3><i></i><b>S/40.00</b></div><div class="plato"><h3>Milanesa de pollo</h3><i></i><b>S/39.00</b></div><div class="plato"><h3>Pollo a la plancha</h3><i></i><b>S/38.00</b></div><div class="plato"><h3>Cuy chactado</h3><i></i><b>S/70.00</b><p>Sábados y domingos.</p></div><div class="plato"><h3>Doble arequipeño</h3><i></i><b>S/55.00</b></div><div class="plato"><h3>Sarza de patitas</h3><i></i><b>S/36.00</b></div><div class="plato"><h3>Sarza de sencca</h3><i></i><b>S/31.00</b></div><div class="plato"><h3>Adobo arequipeño</h3><i></i><b>S/30.00</b><p>Solo domingos.</p></div><div class="plato"><h3>Seco de cordero con frijol</h3><i></i><b>S/58.00</b></div><div class="plato"><h3>Trucha en salsa anticuchera</h3><i></i><b>S/44.00</b></div><div class="plato"><h3>Trucha frita</h3><i></i><b>S/41.00</b></div><div class="plato"><h3>Bife ancho</h3><i></i><b>S/48.00</b></div><div class="plato"><h3>Bife angosto</h3><i></i><b>S/46.00</b></div></div>
-  <div class="platos" id="ninos" hidden><div class="plato"><h3>Nuggets con papas fritas</h3><i></i><b>S/26.00</b></div><div class="plato"><h3>Salchipapa</h3><i></i><b>S/26.00</b></div><div class="plato"><h3>Milanesa junior</h3><i></i><b>S/26.00</b></div><div class="plato"><h3>Hamburguesa al plato</h3><i></i><b>S/26.00</b></div></div>
-  <div class="platos" id="postres" hidden><div class="plato"><h3>Pie de limón</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Tiramisú</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake de maracuyá</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake de pistacho</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake brownie</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake de Nutella</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake pistacho Dubái</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Queso helado</h3><i></i><b>S/16.00</b></div></div>
-  <div class="platos" id="cocteles" hidden><div class="plato"><h3>Queso helado Auge</h3><i></i><b>S/28.00</b><p>Coctelería de la casa.</p></div><div class="plato"><h3>Sunset en Auge</h3><i></i><b>S/28.00</b><p>Coctelería de la casa.</p></div><div class="plato"><h3>Pisco sour</h3><i></i><b>S/30.00</b></div><div class="plato"><h3>Tinto de verano</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Aperol spritz</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Mojito</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Pisco punch</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Piña colada</h3><i></i><b>S/28.00</b></div><div class="plato"><h3>Piña verde</h3><i></i><b>S/28.00</b></div></div>
-  <div class="platos" id="bebidas" hidden><div class="plato"><h3>Cerveza Arequipeña 620 ml</h3><i></i><b>S/13.00</b></div><div class="plato"><h3>Cusqueña 330 ml</h3><i></i><b>S/10.50</b><p>Rubia, trigo o malta.</p></div><div class="plato"><h3>Corona / Corona Zero 330 ml</h3><i></i><b>S/10.50</b></div><div class="plato"><h3>Stella Artois</h3><i></i><b>S/10.50</b></div><div class="plato"><h3>Gaseosas 600 ml</h3><i></i><b>S/6.00</b><p>Coca Cola, Inca Kola, Escocesa, Energina.</p></div><div class="plato"><h3>Red Bull</h3><i></i><b>S/15.00</b></div><div class="plato"><h3>Agua con o sin gas</h3><i></i><b>S/5.00</b></div><div class="plato"><h3>Emoliente</h3><i></i><b>S/10.00</b></div><div class="plato"><h3>Té piteado</h3><i></i><b>S/12.50</b></div><div class="plato"><h3>Infusiones naturales</h3><i></i><b>S/7.00</b></div><div class="plato"><h3>Café americano / capuccino</h3><i></i><b>S/8.00</b></div></div>
-  <div class="platos" id="botellas" hidden><div class="plato"><h3>Vino Familia Gascón</h3><i></i><b>S/85.00</b><p>Malbec o Chardonnay.</p></div><div class="plato"><h3>Anís Nájar</h3><i></i><b>S/90.00</b><p>Seco, frutos rojos, café, semi dulce o crema.</p></div><div class="plato"><h3>Pisco Portón Mosto Verde</h3><i></i><b>S/250.00</b></div><div class="plato"><h3>Gin Boticario</h3><i></i><b>S/220.00</b></div><div class="plato"><h3>Vodka Spicy</h3><i></i><b>S/190.00</b></div><div class="plato"><h3>Vodka Grey Goose</h3><i></i><b>S/420.00</b></div><div class="plato"><h3>Whisky JW Black</h3><i></i><b>S/250.00</b></div><div class="plato"><h3>Whisky JW Gold</h3><i></i><b>S/420.00</b></div><div class="plato"><h3>Jack Daniel's Gentleman</h3><i></i><b>S/350.00</b></div><div class="plato"><h3>Jack Daniel's sabores</h3><i></i><b>S/280.00</b></div><div class="plato"><h3>Ron Flor de Caña 12</h3><i></i><b>S/250.00</b></div><div class="plato"><h3>Ron Flor de Caña 18</h3><i></i><b>S/380.00</b></div><div class="plato"><h3>Tequila 1800</h3><i></i><b>S/250.00</b></div></div>
-  <p style="margin-top:60px"><a class="pill" href="https://drive.google.com/file/d/1KTce90aoM5mSHGCFV6evqEZqg6ax6Ha_/view" target="_blank">Ver carta completa (PDF)</a></p>
-</section>
-</div>
+</header>
 
-<section class="navidad" id="navidad">
-  <div class="foto" data-ph="menú navideño" style="--img:url('fotos/navidad.jpg')"></div>
-  <div class="txt">
-    <small class="rev">Temporada de fiestas</small>
-    <h2 class="rev">Menú<br>navideño</h2>
-    <p class="rev">Para reuniones y cenas de fin de año. Arma tu plato con un fondo, una guarnición y una ensalada.</p>
-    <div class="nav-lista rev">
-      <div><h4>Fondos</h4><p>Enrollado de pollo con salsa mornay<br>Enrollado de chancho en salsa de la casa<br>Chancho glaseado en salsa de maracuyá</p></div>
-      <div><h4>Guarniciones</h4><p>Puré de camote<br>Puré de manzana<br>Arroz árabe</p></div>
-      <div><h4>Ensaladas</h4><p>Ensalada rusa<br>Ensalada de pallares<br>Ensalada waldorf</p></div>
+<main>
+<!-- ============ Portada ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <img class="hero-desktop" src="assets/img/portada-ancha.webp" alt="Salón de Auge con ventanales hacia Arequipa" width="1600" height="900" fetchpriority="high">
+    <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/portada.webp" data-src="assets/video/portada.mp4" aria-hidden="true"></video>
+  </div>
+  <div class="hero-tint"></div>
+  <div class="hero-mesh" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div>
+      <p class="hero-status" id="status"><span class="dot"></span><span class="txt">Mar a dom · desde las 11:00</span></p>
+      <h1 class="hero-title" data-split>Donde todo se vuelve pleno</h1>
+      <p class="hero-sub">Taberna criolla en el Mirador de Carmen Alto. Cocina arequipeña, cócteles de la casa y el Misti de frente.</p>
     </div>
-    <a class="pill rev" id="btn-navidad" href="#" target="_blank">Consultar opciones para grupos</a>
+    <div class="hero-actions">
+      <a href="#reservas" class="btn btn-primary">Reservar mesa</a>
+      <a href="#carta" class="btn btn-ghost" data-carta>Ver la carta</a>
+    </div>
   </div>
+  <span class="hero-scroll" aria-hidden="true"></span>
 </section>
 
-<div class="split">
-  <div class="foto" data-ph="plato de fondo" style="--img:url('fotos/sabor.jpg')"></div>
-  <div class="txt vino">
-    <h2 class="rev">Sabor<br>arequipeño</h2>
-    <p class="rev">Rocoto relleno, ocopa, chicharrón de chancho, cuy chactado los fines de semana y adobo los domingos. La cocina de Arequipa, como debe ser.</p>
+<!-- ============ Cinta ============ -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>Costillar de cordero</span><span>Ocopa arequipeña</span><span>Rocoto relleno</span><span>Chicharrón de chancho</span><span>Pisco sour</span><span>Adobo de domingo</span><span>Cuy chactado</span><span>Sunset en Auge</span>
+    <span>Costillar de cordero</span><span>Ocopa arequipeña</span><span>Rocoto relleno</span><span>Chicharrón de chancho</span><span>Pisco sour</span><span>Adobo de domingo</span><span>Cuy chactado</span><span>Sunset en Auge</span>
   </div>
 </div>
 
-<div class="split inv" id="mirador">
-  <div class="txt crema">
-    <h2 class="rev">Atardecer<br>en Auge</h2>
-    <p class="rev">Desde el Mirador de Carmen Alto, con la ciudad y los volcanes a tus pies. Los sábados te esperamos hasta las 11 de la noche con nuestra coctelería de la casa.</p>
-    <a href="#reservas" class="pill rev">Reservar tu mesa</a>
-  </div>
-  <div class="foto" data-ph="el local" style="--img:url('fotos/atardecer.jpg')"></div>
-</div>
-
-<section class="reservas" id="reservas">
-  <div class="foto rev" data-ph="el local" style="--img:url('fotos/local.jpg')"></div>
-  <div class="rev">
-    <h3>Reserva tu mesa</h3>
-    <p>Completa tus datos y tu reserva llegará directo a nuestro WhatsApp.</p>
-    <form id="form">
-      <div class="fila">
-        <div><label>Nombre</label><input id="nombre" required></div>
-        <div><label>Teléfono</label><input id="telefono" type="tel" required></div>
-      </div>
-      <div class="fila">
-        <div><label>Fecha</label><input id="fecha" type="date" required></div>
-        <div><label>Hora</label><input id="hora" type="time" required></div>
-      </div>
-      <label>Personas</label>
-      <select id="personas">
-        <option>2 personas</option><option>3 personas</option><option>4 personas</option>
-        <option>5 personas</option><option>6 personas</option><option>Más de 6 personas</option>
-      </select>
-      <label>Comentarios</label>
-      <textarea id="notas" rows="1"></textarea>
-      <button class="pill" type="submit">Reservar por WhatsApp</button>
-    </form>
-  </div>
-  <div class="contacto rev">
-    <h4>Contacto</h4>
-    <div>Mirador de Carmen Alto, Cayma – Arequipa<br>WhatsApp <a href="tel:+51967313717">967 313 717</a><br><a href="https://linktr.ee/restauranteauge" target="_blank">linktr.ee/restauranteauge</a></div>
-    <h4>Horario</h4>
-    <div>Martes a viernes: 11:00 a 17:00<br>Sábado: 11:00 a 23:00<br>Domingo: 11:00 a 17:00<br>Lunes: cerrado</div>
+<!-- ============ La casa ============ -->
+<section class="section" id="casa">
+  <div class="wrap">
+    <span class="kicker reveal">La casa</span>
+    <p class="manifesto" id="manifesto">Subimos al mirador para cocinar lo de siempre: el picante de la abuela, el fogón de leña y una mesa larga frente al volcán.</p>
+    <figure class="casa-figure reveal">
+      <img src="assets/img/mirador.webp" alt="Vista del Misti desde las mesas de Auge" loading="lazy" data-parallax="0.12">
+      <figcaption>Mirador de Carmen Alto · Cayma</figcaption>
+    </figure>
+    <div class="pillars">
+      <div class="pillar reveal"><b><small>01</small>Cocina arequipeña</b><p>Ocopa, rocoto relleno, costillar y adobo los domingos. Recetas de picantería, servidas sin apuro.</p></div>
+      <div class="pillar reveal"><b><small>02</small>Vista al Misti</b><p>Ventanales abiertos al valle y al volcán. Al caer la tarde, la ciudad se enciende abajo.</p></div>
+      <div class="pillar reveal"><b><small>03</small>Coctelería de la casa</b><p>Pisco sour, Queso helado Auge y Sunset en Auge, pensados para la hora del atardecer.</p></div>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="redes"><a class="pill" href="https://www.tiktok.com/@auge.aqp" target="_blank">TikTok @auge.aqp</a><a class="pill" href="https://www.instagram.com/auge.peru/" target="_blank">Instagram @auge.peru</a><a class="pill" href="https://www.facebook.com/profile.php?id=61550772939525" target="_blank">Facebook</a></div>
-  <span class="gigante"><svg viewBox="18 62 1371 736"><use href="#logo"/></svg></span>
-  <small>© 2026 AUGE TABERNA CRIOLLA</small>
+<!-- ============ Platos ============ -->
+<section class="section" id="platos" style="padding-top:0">
+  <div class="wrap">
+    <div class="platos-head">
+      <div><span class="kicker reveal">De la cocina</span><h2 class="reveal">Sabor arequipeño</h2></div>
+      <p class="reveal">Platos de fondo que se comparten, piqueos para la mesa y cócteles que acompañan la tarde.</p>
+    </div>
+    <div class="dish-grid">
+      <figure class="dish reveal"><img src="assets/img/costillar.webp" alt="Costillar de cordero con papas" loading="lazy"><figcaption><b>Costillar de cordero</b><span>S/49</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/sabor.webp" alt="Seco de cordero con frijol" loading="lazy"><figcaption><b>Seco de cordero con frijol</b><span>S/58</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/cocteles.webp" alt="Cócteles de la casa en la mesa" loading="lazy"><figcaption><b>Coctelería de la casa</b><span>desde S/25</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/chupe.webp" alt="Plato de la casa" loading="lazy"><figcaption><b>Del fogón</b><span>Cocina criolla</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/costillar-cerca.webp" alt="Detalle de costillar dorado" loading="lazy"><figcaption><b>Al punto de la casa</b><span>Parrilla</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/ensalada.webp" alt="Entrada fresca de la casa" loading="lazy"><figcaption><b>Para empezar</b><span>Entradas</span></figcaption></figure>
+    </div>
+    <p class="swipe-hint">Desliza →</p>
+    <div class="platos-cta reveal"><a href="#carta" class="btn btn-ghost" data-carta>Ver la carta completa</a></div>
+  </div>
+</section>
+
+<!-- ============ Mirador ============ -->
+<section class="mirador" id="mirador">
+  <div class="mirador-bg"><img src="assets/img/mirador-noche.webp" alt="Lámparas encendidas al atardecer en Auge" loading="lazy" data-parallax="0.18"></div>
+  <div class="wrap">
+    <span class="kicker reveal">El mirador</span>
+    <h2 class="reveal">Atardecer en Auge</h2>
+    <p class="reveal">Los sábados la cocina sigue abierta hasta tarde. Pide un Sunset en Auge mientras el Misti cambia de color y Arequipa se enciende a tus pies.</p>
+    <div class="mirador-time reveal">
+      <div><b>23:00</b><span>Sábados</span></div>
+      <div><b>17:00</b><span>Mar a vie y dom</span></div>
+    </div>
+    <a href="#reservas" class="btn btn-primary reveal">Reservar para el atardecer</a>
+  </div>
+</section>
+
+<!-- ============ Navidad ============ -->
+<section class="section navidad" id="navidad">
+  <div class="wrap navidad-grid">
+    <div class="navidad-img reveal"><img src="assets/img/navidad.webp" alt="Mesa navideña en Auge" loading="lazy"></div>
+    <div>
+      <span class="kicker reveal">Temporada</span>
+      <h2 class="reveal">Menú navideño</h2>
+      <p class="lead reveal">Para reuniones y reservas de fin de año. Arma tu menú con un fondo, una guarnición y una ensalada.</p>
+      <div class="nav-opts reveal">
+        <div><h3>Fondos</h3><p>Enrollado de pollo con salsa mornay<br>Enrollado de chancho en salsa de la casa<br>Chancho glaseado en salsa de maracuyá</p></div>
+        <div><h3>Guarniciones</h3><p>Puré de camote<br>Puré de manzana<br>Arroz árabe</p></div>
+        <div><h3>Ensaladas</h3><p>Rusa<br>De pallares<br>Waldorf</p></div>
+      </div>
+      <a class="btn btn-primary reveal" data-wsp="Hola Auge, quisiera información del menú navideño para grupos." href="https://wa.me/51967313717?text=Hola%20Auge%2C%20quisiera%20informaci%C3%B3n%20del%20men%C3%BA%20navide%C3%B1o%20para%20grupos." target="_blank" rel="noopener">Cotizar para mi grupo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Reservas ============ -->
+<section class="section reserva" id="reservas">
+  <div class="wrap reserva-grid">
+    <div>
+      <span class="kicker reveal">Reservas</span>
+      <h2 class="reveal">Tu mesa en el mirador</h2>
+      <p class="lead reveal">Déjanos tus datos y te abrimos WhatsApp con el mensaje listo. Confirmamos la reserva por ahí mismo.</p>
+      <form class="form reveal" id="form" novalidate>
+        <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+        <div class="field"><label for="f-personas">Personas</label>
+          <select id="f-personas" name="personas"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 a 10</option><option>Más de 10</option></select></div>
+        <div class="field"><label for="f-fecha">Fecha</label><input id="f-fecha" name="fecha" type="date" required></div>
+        <div class="field"><label for="f-hora">Hora</label><input id="f-hora" name="hora" type="time" min="11:00" max="22:00" value="13:00" required></div>
+        <div class="field full"><label for="f-nota">Ocasión o pedido especial (opcional)</label><input id="f-nota" name="nota" placeholder="Cumpleaños, mesa con vista…"></div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-primary">Reservar por WhatsApp</button>
+          <svg class="form-check" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 18 l6 6 l12 -13"/></svg>
+          <span class="form-msg" id="form-msg" role="status"></span>
+        </div>
+      </form>
+    </div>
+    <aside>
+      <div class="info reveal">
+        <h3>Horario</h3>
+        <ul class="horario" id="horario">
+          <li data-d="2"><span>Martes a viernes</span><span>11:00 – 17:00</span></li>
+          <li data-d="6"><span>Sábado</span><span>11:00 – 23:00</span></li>
+          <li data-d="0"><span>Domingo</span><span>11:00 – 17:00</span></li>
+          <li data-d="1"><span>Lunes</span><span>Cerrado</span></li>
+        </ul>
+      </div>
+      <div class="info reveal">
+        <h3>Cómo llegar</h3>
+        <p>Mirador de Carmen Alto, Cayma – Arequipa.<br>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Auge+Mirador+de+Carmen+Alto+Cayma+Arequipa" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+        <p style="margin-top:.8rem">WhatsApp: <a href="https://wa.me/51967313717" target="_blank" rel="noopener">967 313 717</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<!-- ============ Pie ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-social">
+      <a class="btn btn-ghost btn-sm" href="https://www.instagram.com/auge.peru/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-ghost btn-sm" href="https://www.tiktok.com/@auge.aqp" target="_blank" rel="noopener">TikTok</a>
+      <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/profile.php?id=61550772939525" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn btn-ghost btn-sm" href="https://linktr.ee/restauranteauge" target="_blank" rel="noopener">Linktree</a>
+    </div>
+    <svg class="footer-logo" id="footerLogo" viewBox="18 62 1371 736" role="img" aria-label="Auge"><use href="#logo"/></svg>
+    <div class="footer-legal">
+      <span>© <span id="year">2026</span> Auge · Taberna criolla</span>
+      <span>Mirador de Carmen Alto · Cayma · Arequipa</span>
+    </div>
+  </div>
 </footer>
 
-<a class="wsp" id="wsp" href="#" target="_blank" aria-label="WhatsApp">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
-</a>
+<a class="wsp" href="https://wa.me/51967313717?text=Hola%20Auge%2C%20quisiera%20reservar%20una%20mesa." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg style="color:#fff"><use href="#ico-wsp"/></svg></a>
 
-<script>
-  // ===== Tu número de WhatsApp (51 + número, sin espacios) =====
-  const WHATSAPP = "51967313717";
+<!-- ============ Carta ============ -->
+<dialog class="carta" id="carta" aria-label="Carta de Auge">
+  <button class="carta-close" id="cartaClose" aria-label="Cerrar carta">✕</button>
+  <div class="carta-inner">
+    <h2>Carta</h2>
+    <p class="carta-sub">Precios en soles. El cuy se sirve sábados y domingos; el adobo, solo los domingos.</p>
+    <div class="tabs" role="tablist">
+    <button class="tab on" data-t="entradas">Entradas y piqueos</button>
+    <button class="tab" data-t="fondos">Platos de fondo</button>
+    <button class="tab" data-t="ninos">Menú niños</button>
+    <button class="tab" data-t="postres">Postres</button>
+    <button class="tab" data-t="cocteles">Coctelería</button>
+    <button class="tab" data-t="bebidas">Bebidas</button>
+    <button class="tab" data-t="botellas">Botellas</button>
+  
+    </div>
+    <div class="platos" id="entradas"><div class="plato"><h3>Escribano</h3><i></i><b>S/22.00</b></div><div class="plato"><h3>Soltero de queso</h3><i></i><b>S/35.00</b></div><div class="plato"><h3>Mote de habas</h3><i></i><b>S/17.00</b></div><div class="plato"><h3>Ocopa arequipeña</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Piqueo arequipeño</h3><i></i><b>S/55.00</b><p>Rocoto relleno, pastel de papa, ocopa y zarza de patitas.</p></div><div class="plato"><h3>Piqueo de chancho al horno</h3><i></i><b>S/68.00</b><p>Con camote y papa andina.</p></div><div class="plato"><h3>Piqueo Auge</h3><i></i><b>S/92.00</b><p>Seco de cordero, trozos de chicharrón, soltero de queso y 4 aperitivos de la casa.</p></div></div>
+    <div class="platos" id="fondos" hidden><div class="plato"><h3>Costillar de cordero</h3><i></i><b>S/49.00</b></div><div class="plato"><h3>Chicharrón de chancho</h3><i></i><b>S/48.00</b></div><div class="plato"><h3>Rocoto con pastel de papa</h3><i></i><b>S/40.00</b></div><div class="plato"><h3>Milanesa de pollo</h3><i></i><b>S/39.00</b></div><div class="plato"><h3>Pollo a la plancha</h3><i></i><b>S/38.00</b></div><div class="plato"><h3>Cuy chactado</h3><i></i><b>S/70.00</b><p>Sábados y domingos.</p></div><div class="plato"><h3>Doble arequipeño</h3><i></i><b>S/55.00</b></div><div class="plato"><h3>Sarza de patitas</h3><i></i><b>S/36.00</b></div><div class="plato"><h3>Sarza de sencca</h3><i></i><b>S/31.00</b></div><div class="plato"><h3>Adobo arequipeño</h3><i></i><b>S/30.00</b><p>Solo domingos.</p></div><div class="plato"><h3>Seco de cordero con frijol</h3><i></i><b>S/58.00</b></div><div class="plato"><h3>Trucha en salsa anticuchera</h3><i></i><b>S/44.00</b></div><div class="plato"><h3>Trucha frita</h3><i></i><b>S/41.00</b></div><div class="plato"><h3>Bife ancho</h3><i></i><b>S/48.00</b></div><div class="plato"><h3>Bife angosto</h3><i></i><b>S/46.00</b></div></div>
+    <div class="platos" id="ninos" hidden><div class="plato"><h3>Nuggets con papas fritas</h3><i></i><b>S/26.00</b></div><div class="plato"><h3>Salchipapa</h3><i></i><b>S/26.00</b></div><div class="plato"><h3>Milanesa junior</h3><i></i><b>S/26.00</b></div><div class="plato"><h3>Hamburguesa al plato</h3><i></i><b>S/26.00</b></div></div>
+    <div class="platos" id="postres" hidden><div class="plato"><h3>Pie de limón</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Tiramisú</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake de maracuyá</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake de pistacho</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake brownie</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake de Nutella</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Cheesecake pistacho Dubái</h3><i></i><b>S/16.00</b></div><div class="plato"><h3>Queso helado</h3><i></i><b>S/16.00</b></div></div>
+    <div class="platos" id="cocteles" hidden><div class="plato"><h3>Queso helado Auge</h3><i></i><b>S/28.00</b><p>Coctelería de la casa.</p></div><div class="plato"><h3>Sunset en Auge</h3><i></i><b>S/28.00</b><p>Coctelería de la casa.</p></div><div class="plato"><h3>Pisco sour</h3><i></i><b>S/30.00</b></div><div class="plato"><h3>Tinto de verano</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Aperol spritz</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Mojito</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Pisco punch</h3><i></i><b>S/25.00</b></div><div class="plato"><h3>Piña colada</h3><i></i><b>S/28.00</b></div><div class="plato"><h3>Piña verde</h3><i></i><b>S/28.00</b></div></div>
+    <div class="platos" id="bebidas" hidden><div class="plato"><h3>Cerveza Arequipeña 620 ml</h3><i></i><b>S/13.00</b></div><div class="plato"><h3>Cusqueña 330 ml</h3><i></i><b>S/10.50</b><p>Rubia, trigo o malta.</p></div><div class="plato"><h3>Corona / Corona Zero 330 ml</h3><i></i><b>S/10.50</b></div><div class="plato"><h3>Stella Artois</h3><i></i><b>S/10.50</b></div><div class="plato"><h3>Gaseosas 600 ml</h3><i></i><b>S/6.00</b><p>Coca Cola, Inca Kola, Escocesa, Energina.</p></div><div class="plato"><h3>Red Bull</h3><i></i><b>S/15.00</b></div><div class="plato"><h3>Agua con o sin gas</h3><i></i><b>S/5.00</b></div><div class="plato"><h3>Emoliente</h3><i></i><b>S/10.00</b></div><div class="plato"><h3>Té piteado</h3><i></i><b>S/12.50</b></div><div class="plato"><h3>Infusiones naturales</h3><i></i><b>S/7.00</b></div><div class="plato"><h3>Café americano / capuccino</h3><i></i><b>S/8.00</b></div></div>
+    <div class="platos" id="botellas" hidden><div class="plato"><h3>Vino Familia Gascón</h3><i></i><b>S/85.00</b><p>Malbec o Chardonnay.</p></div><div class="plato"><h3>Anís Nájar</h3><i></i><b>S/90.00</b><p>Seco, frutos rojos, café, semi dulce o crema.</p></div><div class="plato"><h3>Pisco Portón Mosto Verde</h3><i></i><b>S/250.00</b></div><div class="plato"><h3>Gin Boticario</h3><i></i><b>S/220.00</b></div><div class="plato"><h3>Vodka Spicy</h3><i></i><b>S/190.00</b></div><div class="plato"><h3>Vodka Grey Goose</h3><i></i><b>S/420.00</b></div><div class="plato"><h3>Whisky JW Black</h3><i></i><b>S/250.00</b></div><div class="plato"><h3>Whisky JW Gold</h3><i></i><b>S/420.00</b></div><div class="plato"><h3>Jack Daniel's Gentleman</h3><i></i><b>S/350.00</b></div><div class="plato"><h3>Jack Daniel's sabores</h3><i></i><b>S/280.00</b></div><div class="plato"><h3>Ron Flor de Caña 12</h3><i></i><b>S/250.00</b></div><div class="plato"><h3>Ron Flor de Caña 18</h3><i></i><b>S/380.00</b></div><div class="plato"><h3>Tequila 1800</h3><i></i><b>S/250.00</b></div></div>
+    <p class="carta-pdf"><a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1KTce90aoM5mSHGCFV6evqEZqg6ax6Ha_/view" target="_blank" rel="noopener">Carta completa en PDF</a></p>
+  </div>
+</dialog>
 
-  document.getElementById('wsp').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Auge, quisiera hacer una reserva.')}`;
-
-  document.getElementById('form').addEventListener('submit', e => {
-    e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    const [a, m, d] = v('fecha').split('-');
-    const lineas = [
-      'Hola Auge Taberna Criolla, quisiera reservar una mesa:',
-      `• Nombre: ${v('nombre')}`, `• Teléfono: ${v('telefono')}`,
-      `• Fecha: ${d}/${m}/${a}`, `• Hora: ${v('hora')}`, `• ${v('personas')}`
-    ];
-    if (v('notas')) lineas.push(`• Comentarios: ${v('notas')}`);
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank');
-  });
-
-  document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
-
-  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
-    t.classList.add('on');
-    document.querySelectorAll('.platos').forEach(p => p.hidden = p.id !== t.dataset.t);
-  });
-
-  // Si la foto existe, se quita el texto de ayuda
-  document.querySelectorAll('.foto[data-ph]').forEach(el => {
-    const m = (el.getAttribute('style') || '').match(/url\('([^']+)'\)/);
-    if (!m) return;
-    const img = new Image();
-    img.onload = () => el.removeAttribute('data-ph');
-    img.src = m[1];
-  });
-
-  // Menú: se oculta al bajar, reaparece al subir
-  let ultimoY = 0;
-  const nav = document.querySelector('nav');
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    nav.classList.toggle('oculto', y > ultimoY && y > 120);
-    nav.classList.toggle('suave', y > 120);
-    ultimoY = y;
-  }, {passive:true});
-
-  // Carta en ventana: se abre desde cualquier enlace a #carta
-  const carta = document.getElementById('carta');
-  const abrirCarta = () => { carta.classList.add('abierta'); document.body.classList.add('sin-scroll'); carta.scrollTop = 0; };
-  const cerrarCarta = () => { carta.classList.remove('abierta'); document.body.classList.remove('sin-scroll'); };
-  document.querySelectorAll('a[href="#carta"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrirCarta(); }));
-  carta.querySelector('.cerrar').onclick = cerrarCarta;
-  addEventListener('keydown', e => { if (e.key === 'Escape') cerrarCarta(); });
-  if (location.hash === '#carta') abrirCarta();
-
-  document.getElementById('btn-navidad').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola Auge, quisiera información del menú navideño para grupos.')}`;
-
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.15});
-  document.querySelectorAll('.rev').forEach(el => io.observe(el));
-</script>
+<script src="lib/manifest.js?v=20261218" defer></script>
+<script src="main.js?v=20261218" defer></script>
 </body>
 </html>
