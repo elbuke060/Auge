@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/portada-ancha.webp?v=20261218d" media="(min-width: 768px)">
-<link rel="stylesheet" href="styles.css?v=20261219b">
+<link rel="stylesheet" href="styles.css?v=20261219c">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -115,21 +115,56 @@
   </div>
 </section>
 
-<!-- ============ Una tarde en Auge (3D) ============ -->
+<!-- ============ Una tarde en Auge (relato con fotos y video reales) ============ -->
 <section class="tarde" id="tarde" aria-label="Una tarde en Auge">
   <div class="tarde-stage">
-    <div class="tarde-canvas" aria-hidden="true"></div>
-    <div class="tarde-static"><img src="assets/img/mirador.webp?v=20261218d" alt="El Misti visto desde el Mirador de Carmen Alto" loading="lazy"></div>
-    <div class="tarde-caps">
-      <span class="kicker">Una tarde en Auge</span>
-      <p class="tarde-cap" data-a="0" data-b="0.2"><b>Llegan al mirador</b>La tarde recién empieza y la mesa ya los espera.</p>
-      <p class="tarde-cap" data-a="0.2" data-b="0.32"><b>Una mesa frente al Misti</b>Ventanales abiertos al valle y al volcán.</p>
-      <p class="tarde-cap" data-a="0.32" data-b="0.47"><b>¡Salud!</b>Un pisco sour de la casa para empezar.</p>
-      <p class="tarde-cap" data-a="0.47" data-b="0.59"><b>Costillar para compartir</b>Cocina arequipeña, sin apuro.</p>
-      <p class="tarde-cap" data-a="0.59" data-b="0.7"><b>Y las risas que se quedan</b>Lo mejor de la mesa no está en la carta.</p>
-      <p class="tarde-cap" data-a="0.7" data-b="0.86"><b>—Mira, el Misti.</b>Más allá de los ventanales, el volcán se enciende.</p>
-      <p class="tarde-cap tarde-final" data-a="0.86" data-b="1.01"><b>Donde todo se vuelve pleno</b><a href="#reservas" class="btn btn-primary btn-sm">Reservar mesa</a></p>
-    </div>
+    <span class="kicker tarde-kicker">Una tarde en Auge</span>
+
+    <figure class="esc esc-full" data-a="0" data-b="0.17" data-kb="in">
+      <div class="esc-frame"><picture><source media="(max-width: 767px)" srcset="assets/tarde/salon-v.webp?v=20261219c"><img src="assets/img/portada-ancha.webp?v=20261218d" alt="Salón de Auge con ventanales al valle" loading="lazy"></picture></div>
+      <figcaption class="tarde-cap"><b>Llegan al mirador</b>La tarde recién empieza y la mesa ya los espera.</figcaption>
+    </figure>
+
+    <figure class="esc esc-full" data-a="0.15" data-b="0.31" data-kb="pan">
+      <div class="esc-frame"><picture><source media="(max-width: 767px)" srcset="assets/tarde/lamparas-v.webp?v=20261219c"><img src="assets/img/mirador-noche.webp?v=20261218d" alt="Lámparas encendidas sobre las mesas" loading="lazy"></picture></div>
+      <figcaption class="tarde-cap"><b>Una mesa frente al Misti</b>Lámparas encendidas, ventanales abiertos al valle.</figcaption>
+    </figure>
+
+    <figure class="esc esc-card" data-a="0.29" data-b="0.45">
+      <div class="esc-bg" style="background-image:url(assets/tarde/brindis.webp?v=20261219c)"></div>
+      <div class="esc-card-m"><img src="assets/tarde/brindis.webp?v=20261219c" alt="Dos copas chocando en un brindis" loading="lazy"></div>
+      <figcaption class="tarde-cap"><b>¡Salud!</b>Un pisco sour de la casa para empezar.</figcaption>
+    </figure>
+
+    <figure class="esc esc-card" data-a="0.43" data-b="0.6">
+      <div class="esc-bg" style="background-image:url(assets/tarde/platos-poster.webp?v=20261219c)"></div>
+      <div class="esc-card-m"><video muted loop playsinline preload="none" poster="assets/tarde/platos-poster.webp?v=20261219c" data-src="assets/tarde/platos.mp4?v=20261219c"></video></div>
+      <figcaption class="tarde-cap"><b>La mesa se llena</b>Costillar de cordero, seco con frijoles, chupe y ensalada para compartir.</figcaption>
+    </figure>
+
+    <figure class="esc esc-card" data-a="0.56" data-b="0.7">
+      <div class="esc-bg" style="background-image:url(assets/tarde/risas-poster.webp?v=20261219c)"></div>
+      <div class="esc-card-m"><video muted loop playsinline preload="none" poster="assets/tarde/risas-poster.webp?v=20261219c" data-src="assets/tarde/risas.mp4?v=20261219c"></video></div>
+      <figcaption class="tarde-cap"><b>Y las risas que se quedan</b>Lo mejor de la mesa no está en la carta.</figcaption>
+    </figure>
+
+    <figure class="esc esc-card esc-hacia" data-a="0.68" data-b="0.8">
+      <div class="esc-bg" style="background-image:url(assets/tarde/amigas.webp?v=20261219c)"></div>
+      <div class="esc-card-m"><img src="assets/tarde/amigas.webp?v=20261219c" alt="Dos amigas conversando junto al ventanal" loading="lazy"></div>
+      <figcaption class="tarde-cap"><b>—Mira, el Misti.</b>Detrás del vidrio, el volcán empieza a encenderse.</figcaption>
+    </figure>
+
+    <figure class="esc esc-full esc-misti" data-a="0.78" data-b="1.01" data-peak-d="46.5,29.5" data-peak-m="15.5,18.5">
+      <div class="esc-frame">
+        <picture><source media="(max-width: 767px)" srcset="assets/tarde/misti-baranda.webp?v=20261219c"><img src="assets/img/mirador.webp?v=20261218d" alt="El Misti visto desde el Mirador de Carmen Alto" loading="lazy"></picture>
+        <span class="marca" aria-hidden="true"><i></i><i></i><em>El Misti · 5 822 m</em></span>
+      </div>
+      <svg class="ventana" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#0b1218" fill-rule="evenodd" d="M-200-200H360V300H-200Z M4 4H54V60H4Z M57 4H103V60H57Z M106 4H156V60H106Z M4 63H54V96H4Z M57 63H103V96H57Z M106 63H156V96H106Z"/>
+      </svg>
+      <figcaption class="tarde-cap tarde-final"><b>Donde todo se vuelve pleno</b><a href="#reservas" class="btn btn-primary btn-sm">Reservar mesa</a></figcaption>
+    </figure>
+
     <div class="tarde-bar" aria-hidden="true"><i></i></div>
     <span class="tarde-hint" aria-hidden="true">Sigue bajando</span>
   </div>
@@ -276,7 +311,7 @@
 </dialog>
 
 <script src="lib/manifest.js?v=20261218" defer></script>
-<script src="lib/escena.js?v=20261219b" defer></script>
+<script src="lib/tarde.js?v=20261219c" defer></script>
 <script src="main.js?v=20261219" defer></script>
 </body>
 </html>
