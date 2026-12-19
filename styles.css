@@ -319,3 +319,43 @@ section { position: relative; }
   .wsp { width: 50px; height: 50px; }
 }
 .swipe-hint { display: none; margin-top: .4rem; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--cream-3); }
+
+/* ---------- Una tarde en Auge (escena 3D) ---------- */
+.tarde { position: relative; background: var(--bg-2); border-block: 1px solid var(--line); }
+.tarde-stage { position: relative; }
+.tarde-canvas { display: none; }
+/* versión estática (sin 3D): foto + relato */
+.tarde-static img { width: 100%; height: 56vh; object-fit: cover; opacity: .9; }
+.tarde-caps { width: min(1200px, 90%); margin: 0 auto; padding: 3rem 0 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem 2rem; }
+.tarde-caps .kicker { grid-column: 1 / -1; }
+.tarde-cap { color: var(--cream-2); font-size: .95rem; }
+.tarde-cap b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: var(--cream); margin-bottom: .3rem; line-height: 1.1; }
+.tarde-final .btn { margin-top: .8rem; }
+.tarde-bar, .tarde-hint { display: none; }
+
+/* versión 3D: escenario fijo mientras se hace scroll */
+.tarde.is-3d { height: 620vh; }
+.tarde.is-3d .tarde-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.tarde.is-3d .tarde-canvas { display: block; position: absolute; inset: 0; }
+.tarde.is-3d .tarde-canvas canvas { width: 100% !important; height: 100% !important; display: block; }
+.tarde.is-3d .tarde-static { display: none; }
+.tarde.is-3d .tarde-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(11,36,56,.78) 0%, rgba(11,36,56,0) 38%), linear-gradient(to bottom, rgba(11,36,56,.5) 0%, rgba(11,36,56,0) 20%); }
+.tarde.is-3d .tarde-caps { position: absolute; z-index: 2; left: 5%; right: 5%; bottom: clamp(2.6rem, 9vh, 5rem); width: auto; margin: 0; padding: 0; display: block; pointer-events: none; }
+.tarde.is-3d .tarde-caps .kicker { position: fixed; position: absolute; top: auto; bottom: calc(100vh - 7rem); bottom: calc(100svh - 7.5rem - clamp(2.6rem, 9vh, 5rem)); text-shadow: 0 1px 10px rgba(0,0,0,.6); color: var(--cream-2); }
+.tarde.is-3d .tarde-cap { position: absolute; left: 0; bottom: 0; max-width: 30rem; opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); text-shadow: 0 2px 18px rgba(0,0,0,.5); font-size: 1.05rem; }
+.tarde.is-3d .tarde-cap b { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.tarde.is-3d .tarde-cap.on { opacity: 1; transform: none; pointer-events: auto; }
+.tarde.is-3d .tarde-bar { display: block; position: absolute; z-index: 2; left: 5%; right: 5%; bottom: 1.4rem; height: 1px; background: var(--line); }
+.tarde.is-3d .tarde-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.tarde.is-3d .tarde-hint { display: block; position: absolute; z-index: 2; right: 5%; bottom: 2rem; font-size: .66rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cream-3); }
+@media (max-width: 767px) {
+  .tarde.is-3d { height: 560vh; }
+  .tarde.is-3d .tarde-caps { bottom: 3.4rem; }
+  .tarde.is-3d .tarde-cap { font-size: .95rem; max-width: 100%; }
+  .tarde-static img { height: 40vh; }
+}
+@media (max-width: 767px) {
+  .tarde.is-3d .tarde-cap { padding-right: 64px; }
+  .tarde.is-3d .tarde-hint { display: none; }
+}
