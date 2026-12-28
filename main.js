@@ -306,6 +306,33 @@
     zones.forEach(function (z) { io.observe(z); });
   }
 
+  /* ---------- Opiniones de Google (assets/data/resenas.json, actualizado a diario) ---------- */
+  function initOpiniones() {
+    var grid = $('#opGrid'); if (!grid || !window.fetch) return;
+    fetch('assets/data/resenas.json?d=' + new Date().toISOString().slice(0, 10)).then(function (r) { return r.json(); }).then(function (d) {
+      if (d.rating) {
+        $('#opRating').textContent = String(d.rating.toFixed ? d.rating.toFixed(1) : d.rating).replace('.', ',');
+        $('#opScore .op-stars i').style.setProperty('--p', Math.round(d.rating / 5 * 1000) / 10 + '%');
+      }
+      if (d.total) $('#opTotal').textContent = d.total;
+      if (d.mapa) { $('#opAll').href = d.mapa; $('#opScore').href = d.mapa; }
+      if (!d.resenas || !d.resenas.length || grid.children.length) return;
+      d.resenas.forEach(function (r) {
+        var f = document.createElement('figure'); f.className = 'op';
+        var st = document.createElement('span'); st.className = 'op-stars'; st.setAttribute('aria-label', r.estrellas + ' de 5 estrellas');
+        var i = document.createElement('i'); i.style.setProperty('--p', Math.round(r.estrellas / 5 * 1000) / 10 + '%'); st.appendChild(i);
+        var q = document.createElement('blockquote'); q.textContent = r.texto;
+        var c = document.createElement('figcaption');
+        var who = document.createElement(r.perfil ? 'a' : 'span'); who.textContent = r.autor;
+        if (r.perfil) { who.href = r.perfil; who.target = '_blank'; who.rel = 'noopener nofollow'; }
+        var when = document.createElement('span'); when.textContent = r.cuando || '';
+        c.appendChild(who); c.appendChild(when);
+        f.appendChild(st); f.appendChild(q); f.appendChild(c); grid.appendChild(f);
+      });
+      grid.hidden = false;
+    }).catch(function () {});
+  }
+
   function initMisc() {
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   }
@@ -326,6 +353,7 @@
     safe(initMapa, 'mapa');
     safe(initGaleria, 'galeria');
     safe(initWsp, 'wsp');
+    safe(initOpiniones, 'opiniones');
     safe(initMisc, 'misc');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
