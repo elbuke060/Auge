@@ -236,6 +236,37 @@
     });
   }
 
+  /* ---------- Menú celular ---------- */
+  function initMenu() {
+    var b = $('#burger'), m = $('#menu'); if (!b || !m) return;
+    function set(on) {
+      document.body.classList.toggle('menu-open', on);
+      b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú');
+      if (on) { m.hidden = false; } else { setTimeout(function () { if (!document.body.classList.contains('menu-open')) m.hidden = true; }, 700); }
+    }
+    b.addEventListener('click', function () { set(!document.body.classList.contains('menu-open')); });
+    $$('a', m).forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1023) set(false); });
+  }
+
+  /* ---------- Mapa: se carga al pedirlo o al acercarse ---------- */
+  function initMapa() {
+    var box = $('#mapa'); if (!box) return;
+    function load() {
+      if (box.querySelector('iframe')) return;
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-src'); f.title = 'Mapa: Auge en el Mirador de Carmen Alto';
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+      box.innerHTML = ''; box.appendChild(f);
+    }
+    box.querySelector('.mapa-load').addEventListener('click', load);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '300px', threshold: 0 });
+      io.observe(box);
+    }
+  }
+
   function initMisc() {
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   }
@@ -252,6 +283,8 @@
     safe(initTilt, 'tilt');
     safe(initCarta, 'carta');
     safe(initForm, 'form');
+    safe(initMenu, 'menu');
+    safe(initMapa, 'mapa');
     safe(initMisc, 'misc');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

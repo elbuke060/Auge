@@ -1,0 +1,15 @@
+{
+  "name": "Auge · Taberna criolla",
+  "short_name": "Auge",
+  "description": "Taberna criolla en el Mirador de Carmen Alto, Arequipa.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B2438",
+  "theme_color": "#0B2438",
+  "lang": "es-PE",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

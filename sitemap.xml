@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://elbuke060.github.io/Auge/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://elbuke060.github.io/Auge/assets/img/og-auge.jpg</image:loc></image:image>
+    <image:image><image:loc>https://elbuke060.github.io/Auge/assets/img/mirador.webp</image:loc></image:image>
+    <image:image><image:loc>https://elbuke060.github.io/Auge/assets/img/costillar.webp</image:loc></image:image>
+  </url>
+</urlset>

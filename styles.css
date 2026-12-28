@@ -383,3 +383,43 @@ section { position: relative; }
 .ev-tel:hover { color: var(--accent); border-color: var(--accent); }
 @media (max-width: 1023px) { .ev-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 767px) { .ev-grid { grid-template-columns: 1fr 1fr; gap: .8rem; } .ev { padding: 1.1rem .95rem; } .ev b { font-size: 1.1rem; } .ev p { font-size: .84rem; line-height: 1.55; } .ev-cta .btn { white-space: normal; text-align: center; } }
+
+/* ---------- Accesibilidad ---------- */
+.skip { position: fixed; left: 1rem; top: -60px; z-index: 300; background: var(--accent); color: var(--bg); padding: .6rem 1rem; border-radius: 4px; font-size: .85rem; transition: top .25s; }
+.skip:focus { top: 1rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Menú celular ---------- */
+.nav-burger { display: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; position: relative; flex: none; }
+.nav-burger span { position: absolute; left: 11px; right: 11px; height: 1.5px; background: var(--cream); transition: transform .45s var(--ease-out), top .45s var(--ease-out); }
+.nav-burger span:first-child { top: 15px; }
+.nav-burger span:last-child { top: 23px; }
+body.menu-open .nav-burger span:first-child { top: 19px; transform: rotate(45deg); }
+body.menu-open .nav-burger span:last-child { top: 19px; transform: rotate(-45deg); }
+.menu { position: fixed; inset: 0; z-index: 99; background: radial-gradient(120% 80% at 80% 0%, #123a5c 0%, var(--bg) 60%); display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 2rem) 8% 2rem; overflow-y: auto; clip-path: circle(0% at calc(100% - 2.6rem) 2rem); transition: clip-path .7s var(--ease-out); }
+.menu[hidden] { display: flex; visibility: hidden; }
+body.menu-open .menu { clip-path: circle(150% at calc(100% - 2.6rem) 2rem); visibility: visible; }
+.menu ol { list-style: none; }
+.menu li { overflow: hidden; border-bottom: 1px solid var(--line); }
+.menu li a { display: flex; align-items: baseline; gap: 1rem; padding: .62rem 0; font-family: var(--display); font-size: clamp(1.6rem, 7.2vw, 2.3rem); color: var(--cream); transform: translateY(110%); transition: transform .7s var(--ease-out), color .3s; }
+.menu li a i { font-style: normal; font-family: Lora, serif; font-size: .7rem; letter-spacing: .2em; color: var(--accent); }
+.menu li a:active, .menu li a:hover { color: var(--accent); }
+body.menu-open .menu li a { transform: none; }
+body.menu-open .menu li:nth-child(1) a { transition-delay: .12s; } body.menu-open .menu li:nth-child(2) a { transition-delay: .17s; }
+body.menu-open .menu li:nth-child(3) a { transition-delay: .22s; } body.menu-open .menu li:nth-child(4) a { transition-delay: .27s; }
+body.menu-open .menu li:nth-child(5) a { transition-delay: .32s; } body.menu-open .menu li:nth-child(6) a { transition-delay: .37s; }
+.menu-foot { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; opacity: 0; transition: opacity .5s .45s; }
+body.menu-open .menu-foot { opacity: 1; }
+.menu-foot p { width: 100%; font-size: .8rem; color: var(--cream-3); margin-top: .6rem; }
+body.menu-open { overflow: hidden; }
+body.menu-open .nav { transform: none !important; background: transparent; }
+@media (max-width: 1023px) { .nav-burger { display: block; } }
+@media (max-width: 767px) { .nav-actions .nav-carta { display: none; } .nav-actions { gap: .7rem; } }
+
+/* ---------- Mapa ---------- */
+.mapa { position: relative; margin-top: 1rem; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(227,168,87,.08), rgba(14,47,75,.6)), url("assets/img/mirador.webp?v=20261219d") center / cover; }
+.mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.25) contrast(1.05); }
+.mapa-load { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; padding: .7rem 1.3rem; border-radius: 999px; border: 1px solid var(--cream); background: rgba(11,36,56,.7); color: var(--cream); font: inherit; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; backdrop-filter: blur(4px); }
+.mapa-load:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.rutas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.info .rutas a.btn { border: 1px solid rgba(244,239,227,.35); } .info .rutas a.btn:hover { color: var(--bg); background: var(--cream); }
