@@ -140,7 +140,7 @@ section { position: relative; }
 
 /* La casa: texto que se enciende al hacer scroll */
 .manifesto { max-width: 22ch; font-family: var(--display); font-size: clamp(2rem, 4.6vw, 3.9rem); line-height: 1.12; margin: 1.6rem 0 0; text-wrap: balance; }
-.manifesto .w { opacity: .18; transition: opacity .4s; }
+.manifesto .w { opacity: .4; transition: opacity .4s; }
 .manifesto .w.on { opacity: 1; }
 .casa-figure { margin-top: clamp(3rem, 7vw, 5rem); position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 16 / 8; }
 .casa-figure img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 30%; will-change: transform; }
@@ -258,7 +258,6 @@ section { position: relative; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-bg img { animation: none; }
-  .hero-bg video { display: none !important; }
 }
 
 /* =================== Tablet =================== */
@@ -473,3 +472,4 @@ body.menu-open .menu li:nth-child(7) a { transition-delay: .42s; }
 .ev-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
 .ev:hover .ev-img img { transform: scale(1.06); }
 @media (max-width: 767px) { .ev { padding-top: 0; } .ev-img { margin: 0 -.95rem .8rem; } }
+@media (max-width: 767px) { .hero-bg { background: var(--bg) url("assets/img/portada-m.webp?v=20261228f") center / cover no-repeat; } }

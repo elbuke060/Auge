@@ -868,8 +868,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/portada-ancha.webp?v=20261219d" media="(min-width: 768px)">
-<link rel="stylesheet" href="styles.css?v=20261228e">
+<link rel="preload" as="image" href="assets/img/portada-ancha.webp?v=20261219d" imagesrcset="assets/img/portada-ancha-m.webp?v=20261228f 1200w, assets/img/portada-ancha.webp?v=20261219d 2160w" imagesizes="100vw" media="(min-width: 768px)">
+<link rel="preload" as="image" href="assets/img/portada-m.webp?v=20261228f" media="(max-width: 767px)" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=20261228f">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -925,8 +926,8 @@
 <!-- ============ Portada ============ -->
 <section class="hero" id="inicio">
   <div class="hero-bg">
-    <img class="hero-desktop" src="assets/img/portada-ancha.webp?v=20261219d" alt="Salón de Auge con ventanales hacia Arequipa" width="1920" height="1079" fetchpriority="high">
-    <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/portada.webp?v=20261218c" data-src="assets/video/portada.mp4?v=20261228e" aria-hidden="true"></video>
+    <picture style="display:contents"><source media="(max-width: 767px)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img class="hero-desktop" src="assets/img/portada-ancha.webp?v=20261219d" srcset="assets/img/portada-ancha-m.webp?v=20261228f 1200w, assets/img/portada-ancha.webp?v=20261219d 2160w" sizes="100vw" alt="Salón de Auge con ventanales hacia Arequipa" width="1920" height="1079" fetchpriority="high"></picture>
+    <video id="heroVideo" muted loop playsinline preload="none" data-poster="assets/img/portada-m.webp?v=20261228f" data-src="assets/video/portada.mp4?v=20261228e" aria-hidden="true"></video>
   </div>
   <div class="hero-tint"></div>
   <div class="hero-mesh" aria-hidden="true"></div>
@@ -959,7 +960,7 @@
     <span class="kicker reveal">La casa</span>
     <p class="manifesto" id="manifesto">Subimos al mirador para cocinar lo de siempre: el picante de la abuela, el fogón de leña y una mesa larga frente al volcán.</p>
     <figure class="casa-figure reveal">
-      <img src="assets/img/mirador.webp?v=20261219d" alt="El Misti y la campiña vistos desde el Mirador de Carmen Alto" loading="lazy" data-parallax="0.12">
+      <img src="assets/img/mirador.webp?v=20261219d" srcset="assets/img/mirador-m.webp?v=20261228f 900w, assets/img/mirador.webp?v=20261219d 1920w" sizes="(max-width: 767px) 100vw, 50vw" alt="El Misti y la campiña vistos desde el Mirador de Carmen Alto" loading="lazy" data-parallax="0.12">
       <figcaption>Mirador de Carmen Alto · Cayma</figcaption>
     </figure>
     <div class="pillars">
@@ -978,12 +979,12 @@
       <p class="reveal">Platos de fondo que se comparten, piqueos para la mesa y cócteles que acompañan la tarde.</p>
     </div>
     <div class="dish-grid">
-      <figure class="dish reveal"><img src="assets/img/chupe.webp?v=20261218c" alt="Ceviche de corvina con camote, choclo y cebolla" loading="lazy"><figcaption><b>Ceviche de corvina</b><span>S/56</span></figcaption></figure>
-      <figure class="dish reveal"><img src="assets/img/sabor.webp?v=20261218c" alt="Seco de cordero con frijol" loading="lazy"><figcaption><b>Seco de cordero con frijol</b><span>S/58</span></figcaption></figure>
-      <figure class="dish reveal"><img src="assets/img/cocteles.webp?v=20261218c" alt="Cócteles de la casa en la mesa" loading="lazy"><figcaption><b>Coctelería clásica</b><span>desde S/25</span></figcaption></figure>
-      <figure class="dish reveal"><img src="assets/galeria/causa-v.webp?v=20261228e" alt="Causa con palta y tomate" loading="lazy"><figcaption><b>Causa</b><span>desde S/22</span></figcaption></figure>
-      <figure class="dish reveal"><img src="assets/galeria/toast.webp?v=20261228d" alt="Brindis con cócteles de autor" loading="lazy"><figcaption><b>Cócteles de autor</b><span>S/35</span></figcaption></figure>
-      <figure class="dish reveal"><img src="assets/img/ensalada.webp?v=20261218c" alt="Cordero guisado con arroz" loading="lazy"><figcaption><b>Cordero de la casa</b><span>Platos de fondo</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/chupe.webp?v=20261218c" srcset="assets/img/chupe-m.webp?v=20261228f 700w, assets/img/chupe.webp?v=20261218c 1080w" sizes="(max-width: 767px) 76vw, 30vw" alt="Ceviche de corvina con camote, choclo y cebolla" loading="lazy"><figcaption><b>Ceviche de corvina</b><span>S/56</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/sabor.webp?v=20261218c" srcset="assets/img/sabor-m.webp?v=20261228f 700w, assets/img/sabor.webp?v=20261218c 1080w" sizes="(max-width: 767px) 76vw, 30vw" alt="Seco de cordero con frijol" loading="lazy"><figcaption><b>Seco de cordero con frijol</b><span>S/58</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/cocteles.webp?v=20261218c" srcset="assets/img/cocteles-m.webp?v=20261228f 700w, assets/img/cocteles.webp?v=20261218c 1080w" sizes="(max-width: 767px) 76vw, 30vw" alt="Cócteles de la casa en la mesa" loading="lazy"><figcaption><b>Coctelería clásica</b><span>desde S/25</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/galeria/causa-v.webp?v=20261228e" srcset="assets/galeria/causa-v-m.webp?v=20261228f 600w, assets/galeria/causa-v.webp?v=20261228e 717w" sizes="(max-width: 767px) 76vw, 30vw" alt="Causa con palta y tomate" loading="lazy"><figcaption><b>Causa</b><span>desde S/22</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/galeria/toast.webp?v=20261228d" srcset="assets/galeria/toast-m.webp?v=20261228f 600w, assets/galeria/toast.webp?v=20261228d 775w" sizes="(max-width: 767px) 76vw, 30vw" alt="Brindis con cócteles de autor" loading="lazy"><figcaption><b>Cócteles de autor</b><span>S/35</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/ensalada.webp?v=20261218c" srcset="assets/img/ensalada-m.webp?v=20261228f 700w, assets/img/ensalada.webp?v=20261218c 1080w" sizes="(max-width: 767px) 76vw, 30vw" alt="Cordero guisado con arroz" loading="lazy"><figcaption><b>Cordero de la casa</b><span>Platos de fondo</span></figcaption></figure>
     </div>
     <p class="swipe-hint">Desliza →</p>
     <div class="platos-cta reveal"><a href="#carta" class="btn btn-ghost" data-carta>Ver la carta completa</a></div>
@@ -996,42 +997,42 @@
     <span class="kicker tarde-kicker">Una tarde en Auge</span>
 
     <figure class="esc esc-full" data-a="0" data-b="0.17" data-kb="in">
-      <div class="esc-frame"><picture><source media="(max-width: 767px)" srcset="assets/tarde/salon-v.webp?v=20261219c"><img src="assets/img/portada-ancha.webp?v=20261219d" alt="Salón de Auge con ventanales al valle" loading="lazy"></picture></div>
+      <div class="esc-frame"><picture><source media="(max-width: 767px)" srcset="assets/tarde/salon-v-m.webp?v=20261228f 720w, assets/tarde/salon-v.webp?v=20261219c 1080w" sizes="100vw"><img src="assets/img/portada-ancha.webp?v=20261219d" srcset="assets/img/portada-ancha-m.webp?v=20261228f 1200w, assets/img/portada-ancha.webp?v=20261219d 2160w" sizes="100vw" alt="Salón de Auge con ventanales al valle" loading="lazy"></picture></div>
       <figcaption class="tarde-cap"><b>Llegan al mirador</b>La tarde recién empieza y la mesa ya los espera.</figcaption>
     </figure>
 
     <figure class="esc esc-full" data-a="0.15" data-b="0.31" data-kb="pan">
-      <div class="esc-frame"><picture><source media="(max-width: 767px)" srcset="assets/tarde/lamparas-v.webp?v=20261219c"><img src="assets/img/mirador-noche.webp?v=20261219d" alt="Lámparas encendidas sobre las mesas" loading="lazy"></picture></div>
+      <div class="esc-frame"><picture><source media="(max-width: 767px)" srcset="assets/tarde/lamparas-v-m.webp?v=20261228f 720w, assets/tarde/lamparas-v.webp?v=20261219c 1080w" sizes="100vw"><img src="assets/img/mirador-noche.webp?v=20261219d" srcset="assets/img/mirador-noche-m.webp?v=20261228f 1000w, assets/img/mirador-noche.webp?v=20261219d 2160w" sizes="100vw" alt="Lámparas encendidas sobre las mesas" loading="lazy"></picture></div>
       <figcaption class="tarde-cap"><b>Una mesa frente al Misti</b>Lámparas encendidas, ventanales abiertos al valle.</figcaption>
     </figure>
 
     <figure class="esc esc-card" data-a="0.29" data-b="0.45">
-      <div class="esc-bg" style="background-image:url(assets/tarde/brindis.webp?v=20261219d)"></div>
-      <div class="esc-card-m"><img src="assets/tarde/brindis.webp?v=20261219d" alt="Dos copas chocando en un brindis" loading="lazy"></div>
+      <div class="esc-bg" data-bg="assets/tarde/brindis-m.webp?v=20261228f"></div>
+      <div class="esc-card-m"><img src="assets/tarde/brindis.webp?v=20261219d" srcset="assets/tarde/brindis-m.webp?v=20261228f 720w, assets/tarde/brindis.webp?v=20261219d 1526w" sizes="(max-width: 767px) 100vw, 50vw" alt="Dos copas chocando en un brindis" loading="lazy"></div>
       <figcaption class="tarde-cap"><b>¡Salud!</b>Un pisco sour de la casa para empezar.</figcaption>
     </figure>
 
     <figure class="esc esc-card" data-a="0.43" data-b="0.6">
-      <div class="esc-bg" style="background-image:url(assets/tarde/platos-poster.webp?v=20261228e)"></div>
-      <div class="esc-card-m"><video muted loop playsinline preload="none" poster="assets/tarde/platos-poster.webp?v=20261228e" data-src="assets/tarde/platos.mp4?v=20261228e" data-src-m="assets/tarde/platos-m.mp4?v=20261228e"></video></div>
+      <div class="esc-bg" data-bg="assets/tarde/platos-poster-m.webp?v=20261228f"></div>
+      <div class="esc-card-m"><video muted loop playsinline preload="none" data-poster="assets/tarde/platos-poster.webp?v=20261228e" data-poster-m="assets/tarde/platos-poster-m.webp?v=20261228f" data-src="assets/tarde/platos.mp4?v=20261228e" data-src-m="assets/tarde/platos-m.mp4?v=20261228e"></video></div>
       <figcaption class="tarde-cap"><b>La mesa se llena</b>Ceviche, seco con frijoles y ensalada para compartir.</figcaption>
     </figure>
 
     <figure class="esc esc-card" data-a="0.56" data-b="0.7">
-      <div class="esc-bg" style="background-image:url(assets/tarde/risas-poster.webp?v=20261228e)"></div>
-      <div class="esc-card-m"><video muted loop playsinline preload="none" poster="assets/tarde/risas-poster.webp?v=20261228e" data-src="assets/tarde/risas.mp4?v=20261228e" data-src-m="assets/tarde/risas-m.mp4?v=20261228e"></video></div>
+      <div class="esc-bg" data-bg="assets/tarde/risas-poster-m.webp?v=20261228f"></div>
+      <div class="esc-card-m"><video muted loop playsinline preload="none" data-poster="assets/tarde/risas-poster.webp?v=20261228e" data-poster-m="assets/tarde/risas-poster-m.webp?v=20261228f" data-src="assets/tarde/risas.mp4?v=20261228e" data-src-m="assets/tarde/risas-m.mp4?v=20261228e"></video></div>
       <figcaption class="tarde-cap"><b>Y las risas que se quedan</b>Lo mejor de la mesa no está en la carta.</figcaption>
     </figure>
 
     <figure class="esc esc-card esc-hacia" data-a="0.68" data-b="0.8">
-      <div class="esc-bg" style="background-image:url(assets/tarde/amigas.webp?v=20261219d)"></div>
-      <div class="esc-card-m"><img src="assets/tarde/amigas.webp?v=20261219d" alt="Dos amigas conversando junto al ventanal" loading="lazy"></div>
+      <div class="esc-bg" data-bg="assets/tarde/amigas-m.webp?v=20261228f"></div>
+      <div class="esc-card-m"><img src="assets/tarde/amigas.webp?v=20261219d" srcset="assets/tarde/amigas-m.webp?v=20261228f 720w, assets/tarde/amigas.webp?v=20261219d 1430w" sizes="(max-width: 767px) 100vw, 50vw" alt="Dos amigas conversando junto al ventanal" loading="lazy"></div>
       <figcaption class="tarde-cap"><b>—Mira, el Misti.</b>Detrás del vidrio, el volcán empieza a encenderse.</figcaption>
     </figure>
 
     <figure class="esc esc-full esc-misti" data-a="0.78" data-b="1.01" data-peak-d="46.5,29.5" data-peak-m="15.5,18.5">
       <div class="esc-frame">
-        <picture><source media="(max-width: 767px)" srcset="assets/tarde/misti-baranda.webp?v=20261219c"><img src="assets/img/mirador.webp?v=20261219d" alt="El Misti visto desde el Mirador de Carmen Alto" loading="lazy"></picture>
+        <picture><source media="(max-width: 767px)" srcset="assets/tarde/misti-baranda-m.webp?v=20261228f 720w, assets/tarde/misti-baranda.webp?v=20261219c 1080w" sizes="100vw"><img src="assets/img/mirador.webp?v=20261219d" srcset="assets/img/mirador-m.webp?v=20261228f 900w, assets/img/mirador.webp?v=20261219d 1920w" sizes="100vw" alt="El Misti visto desde el Mirador de Carmen Alto" loading="lazy"></picture>
         <span class="marca" aria-hidden="true"><i></i><i></i><em>El Misti · 5 822 m</em></span>
       </div>
       <svg class="ventana" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
@@ -1047,7 +1048,7 @@
 
 <!-- ============ Mirador ============ -->
 <section class="mirador" id="mirador">
-  <div class="mirador-bg"><img src="assets/img/mirador-noche.webp?v=20261219d" alt="Lámparas sobre las mesas de Auge frente a Arequipa" loading="lazy" data-parallax="0.18"></div>
+  <div class="mirador-bg"><img src="assets/img/mirador-noche.webp?v=20261219d" srcset="assets/img/mirador-noche-m.webp?v=20261228f 1000w, assets/img/mirador-noche.webp?v=20261219d 2160w" sizes="100vw" alt="Lámparas sobre las mesas de Auge frente a Arequipa" loading="lazy" data-parallax="0.18"></div>
   <div class="wrap">
     <span class="kicker reveal">El mirador</span>
     <h2 class="reveal">Almuerzo frente al Misti</h2>
@@ -1068,13 +1069,13 @@
       <p class="reveal">Techos de tela, lámparas tejidas, plantas colgantes y ventanales de piso a techo. Toca una foto para verla en grande.</p>
     </div>
     <div class="gal" id="gal">
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: El salón"><img src="assets/galeria/salon-telas.webp?v=20261228d" alt="Salón de Auge con techo de telas y ventanales hacia Arequipa" width="1080" height="1920" loading="lazy"></button><figcaption>El salón</figcaption></figure>
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Lámparas y plantas"><img src="assets/galeria/lamparas-plantas.webp?v=20261228d" alt="Lámparas tejidas y plantas sobre las mesas de Auge" width="1080" height="958" loading="lazy"></button><figcaption>Lámparas y plantas</figcaption></figure>
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Brindis frente al paisaje"><img src="assets/galeria/toast.webp?v=20261228d" alt="Brindis con cócteles de la casa frente al paisaje" width="775" height="1164" loading="lazy"></button><figcaption>Brindis frente al paisaje</figcaption></figure>
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Junto al ventanal"><img src="assets/galeria/ventanal-aro.webp?v=20261228d" alt="Mesa junto al ventanal con aro de plantas al atardecer" width="1080" height="1920" loading="lazy"></button><figcaption>Junto al ventanal</figcaption></figure>
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Una mesa con vista"><img src="assets/galeria/amigas-mesa.webp?v=20261228d" alt="Dos amigas brindando en una mesa de Auge" width="756" height="944" loading="lazy"></button><figcaption>Una mesa con vista</figcaption></figure>
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: La mesa servida"><img src="assets/galeria/mesa-servida.webp?v=20261228d" alt="Mesa servida con cócteles, vino y un plato de la casa" width="1080" height="1920" loading="lazy"></button><figcaption>La mesa servida</figcaption></figure>
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: La vista al Misti"><img src="assets/img/mirador.webp?v=20261219d" alt="El volcán Misti visto desde el Mirador de Carmen Alto" width="1920" height="1280" loading="lazy"></button><figcaption>La vista al Misti</figcaption></figure>
+      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: El salón"><img src="assets/galeria/salon-telas.webp?v=20261228d" srcset="assets/galeria/salon-telas-m.webp?v=20261228f 640w, assets/galeria/salon-telas.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Salón de Auge con techo de telas y ventanales hacia Arequipa" width="1080" height="1920" loading="lazy"></button><figcaption>El salón</figcaption></figure>
+      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Lámparas y plantas"><img src="assets/galeria/lamparas-plantas.webp?v=20261228d" srcset="assets/galeria/lamparas-plantas-m.webp?v=20261228f 640w, assets/galeria/lamparas-plantas.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Lámparas tejidas y plantas sobre las mesas de Auge" width="1080" height="958" loading="lazy"></button><figcaption>Lámparas y plantas</figcaption></figure>
+      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Brindis frente al paisaje"><img src="assets/galeria/toast.webp?v=20261228d" srcset="assets/galeria/toast-m.webp?v=20261228f 600w, assets/galeria/toast.webp?v=20261228d 775w" sizes="(max-width: 767px) 48vw, 32vw" alt="Brindis con cócteles de la casa frente al paisaje" width="775" height="1164" loading="lazy"></button><figcaption>Brindis frente al paisaje</figcaption></figure>
+      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Junto al ventanal"><img src="assets/galeria/ventanal-aro.webp?v=20261228d" srcset="assets/galeria/ventanal-aro-m.webp?v=20261228f 640w, assets/galeria/ventanal-aro.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Mesa junto al ventanal con aro de plantas al atardecer" width="1080" height="1920" loading="lazy"></button><figcaption>Junto al ventanal</figcaption></figure>
+      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Una mesa con vista"><img src="assets/galeria/amigas-mesa.webp?v=20261228d" srcset="assets/galeria/amigas-mesa-m.webp?v=20261228f 600w, assets/galeria/amigas-mesa.webp?v=20261228d 756w" sizes="(max-width: 767px) 48vw, 32vw" alt="Dos amigas brindando en una mesa de Auge" width="756" height="944" loading="lazy"></button><figcaption>Una mesa con vista</figcaption></figure>
+      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: La mesa servida"><img src="assets/galeria/mesa-servida.webp?v=20261228d" srcset="assets/galeria/mesa-servida-m.webp?v=20261228f 640w, assets/galeria/mesa-servida.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Mesa servida con cócteles, vino y un plato de la casa" width="1080" height="1920" loading="lazy"></button><figcaption>La mesa servida</figcaption></figure>
+      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: La vista al Misti"><img src="assets/img/mirador.webp?v=20261219d" srcset="assets/img/mirador-m.webp?v=20261228f 900w, assets/img/mirador.webp?v=20261219d 1920w" sizes="(max-width: 767px) 48vw, 32vw" alt="El volcán Misti visto desde el Mirador de Carmen Alto" width="1920" height="1280" loading="lazy"></button><figcaption>La vista al Misti</figcaption></figure>
     </div>
   </div>
 </section>
@@ -1082,7 +1083,7 @@
 <!-- ============ La barra ============ -->
 <section class="section barra" id="barra">
   <div class="wrap barra-grid">
-    <figure class="barra-main reveal"><img src="assets/galeria/barra.webp?v=20261228d" alt="Barra iluminada de Auge con botellas" width="1080" height="960" loading="lazy"></figure>
+    <figure class="barra-main reveal"><img src="assets/galeria/barra.webp?v=20261228d" srcset="assets/galeria/barra-m.webp?v=20261228f 800w, assets/galeria/barra.webp?v=20261228d 1080w" sizes="(max-width: 767px) 100vw, 50vw" alt="Barra iluminada de Auge con botellas" width="1080" height="960" loading="lazy"></figure>
     <div class="barra-txt">
       <span class="kicker reveal">La barra</span>
       <h2 class="reveal">Cócteles que acompañan la tarde</h2>
@@ -1094,8 +1095,8 @@
         <li><span>Chilcano de la casa · Mojito · Margarita</span><i></i><b>S/25</b></li>
       </ul>
       <div class="barra-duo">
-        <figure class="reveal"><img src="assets/galeria/bartender.webp?v=20261228d" alt="Bartender de Auge sirviendo un cóctel en la barra" width="1080" height="478" loading="lazy"></figure>
-        <figure class="reveal"><img src="assets/galeria/mozo.webp?v=20261228d" alt="Mozo de Auge con mandil de la casa" width="1080" height="478" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/galeria/bartender.webp?v=20261228d" srcset="assets/galeria/bartender-m.webp?v=20261228f 640w, assets/galeria/bartender.webp?v=20261228d 1080w" sizes="(max-width: 1023px) 46vw, 25vw" alt="Bartender de Auge sirviendo un cóctel en la barra" width="1080" height="478" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/galeria/mozo.webp?v=20261228d" srcset="assets/galeria/mozo-m.webp?v=20261228f 640w, assets/galeria/mozo.webp?v=20261228d 1080w" sizes="(max-width: 1023px) 46vw, 25vw" alt="Mozo de Auge con mandil de la casa" width="1080" height="478" loading="lazy"></figure>
       </div>
       <a href="#carta" class="btn btn-ghost reveal" data-carta data-tab="cocteles">Ver coctelería completa</a>
     </div>
@@ -1125,10 +1126,10 @@
     <h2 class="reveal">Celebra en Auge</h2>
     <p class="lead reveal">Reserva el local completo o una zona privada frente al Misti. Armamos contigo el menú, los cócteles y la decoración.</p>
     <div class="ev-grid">
-      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/brindis.webp?v=20261219d" alt="Brindis de cumpleaños en Auge" loading="lazy"></div><b>Cumpleaños y aniversarios</b><p>Mesa larga con vista, torta y brindis de la casa.</p></div>
-      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/lamparas-v.webp?v=20261219c" alt="Mesas bajo las lámparas de Auge" loading="lazy"></div><b>Empresas</b><p>Almuerzos de equipo, reuniones y cierres de año.</p></div>
-      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/salon-v.webp?v=20261219c" alt="Salón de Auge listo para recibir grupos" loading="lazy"></div><b>Familia y amigos</b><p>Bautizos, despedidas, reencuentros y fiestas privadas.</p></div>
-      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/misti-baranda.webp?v=20261219c" alt="El Misti visto desde la baranda del mirador" loading="lazy"></div><b>Bodas y pedidas</b><p>Ceremonias íntimas con el Misti de fondo.</p></div>
+      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/brindis.webp?v=20261219d" srcset="assets/tarde/brindis-m.webp?v=20261228f 720w, assets/tarde/brindis.webp?v=20261219d 1526w" sizes="(max-width: 767px) 46vw, 23vw" alt="Brindis de cumpleaños en Auge" loading="lazy"></div><b>Cumpleaños y aniversarios</b><p>Mesa larga con vista, torta y brindis de la casa.</p></div>
+      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/lamparas-v.webp?v=20261219c" srcset="assets/tarde/lamparas-v-m.webp?v=20261228f 720w, assets/tarde/lamparas-v.webp?v=20261219c 1080w" sizes="(max-width: 767px) 46vw, 23vw" alt="Mesas bajo las lámparas de Auge" loading="lazy"></div><b>Empresas</b><p>Almuerzos de equipo, reuniones y cierres de año.</p></div>
+      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/salon-v.webp?v=20261219c" srcset="assets/tarde/salon-v-m.webp?v=20261228f 720w, assets/tarde/salon-v.webp?v=20261219c 1080w" sizes="(max-width: 767px) 46vw, 23vw" alt="Salón de Auge listo para recibir grupos" loading="lazy"></div><b>Familia y amigos</b><p>Bautizos, despedidas, reencuentros y fiestas privadas.</p></div>
+      <div class="ev reveal"><div class="ev-img"><img src="assets/tarde/misti-baranda.webp?v=20261219c" srcset="assets/tarde/misti-baranda-m.webp?v=20261228f 720w, assets/tarde/misti-baranda.webp?v=20261219c 1080w" sizes="(max-width: 767px) 46vw, 23vw" alt="El Misti visto desde la baranda del mirador" loading="lazy"></div><b>Bodas y pedidas</b><p>Ceremonias íntimas con el Misti de fondo.</p></div>
     </div>
     <div class="ev-cta reveal">
       <a class="btn btn-primary" href="https://wa.me/51967313717?text=Hola%20Auge%2C%20quisiera%20informaci%C3%B3n%20para%20reservar%20el%20local%20para%20un%20evento." target="_blank" rel="noopener">Cotizar mi evento por WhatsApp</a>
@@ -1240,7 +1241,7 @@
 </dialog>
 
 <script src="lib/manifest.js?v=20261228b" defer></script>
-<script src="lib/tarde.js?v=20261219d" defer></script>
-<script src="main.js?v=20261228d" defer></script>
+<script src="lib/tarde.js?v=20261228f" defer></script>
+<script src="main.js?v=20261228f" defer></script>
 </body>
 </html>

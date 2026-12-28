@@ -51,7 +51,10 @@
 
   /* ---------- Video de portada solo en celular ---------- */
   function initHeroVideo() {
-    var v = $('#heroVideo'); if (!v || reduce) return;
+    var v = $('#heroVideo'); if (!v) return;
+    function poster() { if (isMobile() && !v.getAttribute('poster')) v.poster = v.getAttribute('data-poster'); }
+    poster(); window.addEventListener('resize', poster);
+    if (reduce) return;
     function load() {
       if (!isMobile() || v.getAttribute('src')) return;
       v.src = v.getAttribute('data-src');
