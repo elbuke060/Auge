@@ -425,3 +425,51 @@ body.menu-open .nav { transform: none !important; background: transparent; }
 .cc-col li small { width: 100%; font-size: .82rem; font-style: italic; color: var(--cream-3); margin-top: .15rem; }
 @media (max-width: 1023px) { .cc-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 767px) { .cc-grid { grid-template-columns: 1fr; } }
+body.menu-open .menu li:nth-child(7) a { transition-delay: .42s; }
+
+/* ---------- El lugar: galería ---------- */
+.lugar { background: var(--bg); }
+.gal { columns: 3; column-gap: 1rem; }
+.gal-item { break-inside: avoid; margin: 0 0 1rem; position: relative; border-radius: 6px; overflow: hidden; }
+.gal-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gal-item img { width: 100%; height: auto; display: block; transition: transform 1.2s var(--ease-out), filter .6s; }
+.gal-item:hover img { transform: scale(1.04); filter: brightness(1.06); }
+.gal-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.2rem 1rem .8rem; font-family: var(--display); font-size: 1.15rem; background: linear-gradient(to top, rgba(11,36,56,.85), transparent); pointer-events: none; }
+@media (max-width: 767px) { .gal { columns: 2; column-gap: .6rem; } .gal-item { margin-bottom: .6rem; } .gal-item figcaption { font-size: .95rem; padding: 1.6rem .7rem .55rem; } }
+
+/* ---------- Visor ---------- */
+.lb { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6,20,32,.96); color: var(--cream); }
+.lb[open] { display: flex; align-items: center; justify-content: center; }
+.lb::backdrop { background: rgba(6,20,32,.9); }
+.lb figure { margin: 0; max-width: 92vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; }
+.lb img { max-width: 92vw; max-height: 80vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,.5); animation: lbIn .45s var(--ease-out); }
+@keyframes lbIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.lb figcaption { margin-top: 1rem; font-family: var(--display); font-size: 1.3rem; }
+.lb-x, .lb-nav { position: absolute; background: rgba(244,239,227,.08); border: 1px solid var(--line); color: var(--cream); border-radius: 50%; width: 48px; height: 48px; font-size: 1.4rem; cursor: pointer; display: grid; place-items: center; }
+.lb-x { top: 1.2rem; right: 1.2rem; font-size: 1rem; }
+.lb-prev { left: 1.2rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1.2rem; top: 50%; transform: translateY(-50%); }
+.lb-x:hover, .lb-nav:hover { background: var(--cream); color: var(--bg); }
+@media (max-width: 767px) { .lb-nav { top: auto; bottom: 1.2rem; transform: none; } .lb-prev { left: 30%; } .lb-next { right: 30%; } }
+
+/* ---------- La barra ---------- */
+.barra { background: linear-gradient(160deg, #0d2c45, var(--bg)); }
+.barra-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.barra-main { margin: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 5; }
+.barra-main img { width: 100%; height: 100%; object-fit: cover; }
+.barra h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin: 1rem 0 .9rem; }
+.barra .lead { color: var(--cream-2); max-width: 44ch; margin-bottom: 1.6rem; }
+.barra-list { list-style: none; display: grid; gap: .8rem; margin-bottom: 1.8rem; max-width: 520px; }
+.barra-list li { display: flex; align-items: baseline; gap: .6rem; }
+.barra-list i { flex: 1; border-bottom: 1px dotted rgba(244,239,227,.35); transform: translateY(-4px); }
+.barra-duo { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1.8rem; }
+.barra-duo figure { margin: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 9; }
+.barra-duo img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .barra-grid { grid-template-columns: 1fr; } .barra-main { aspect-ratio: 4 / 5; max-height: 70vh; } }
+
+/* ---------- Eventos con foto ---------- */
+.ev { padding-top: 0; overflow: hidden; }
+.ev-img { margin: 0 -1.3rem 1.1rem; aspect-ratio: 4 / 3; overflow: hidden; }
+.ev-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+.ev:hover .ev-img img { transform: scale(1.06); }
+@media (max-width: 767px) { .ev { padding-top: 0; } .ev-img { margin: 0 -.95rem .8rem; } }

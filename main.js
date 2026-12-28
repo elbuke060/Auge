@@ -187,7 +187,7 @@
       document.body.classList.remove('carta-open');
       document.body.style.overflow = '';
     });
-    $$('[data-carta], a[href="#carta"]').forEach(function (a) { a.addEventListener('click', open); });
+    $$('[data-carta], a[href="#carta"]').forEach(function (a) { a.addEventListener('click', function (e) { open(e); var t = a.getAttribute('data-tab'); if (t) { var b = $('.tab[data-t="' + t + '"]', dlg); if (b) b.click(); } }); });
     $('#cartaClose').addEventListener('click', close);
     if (location.hash === '#carta') open();
 
@@ -268,6 +268,30 @@
     }
   }
 
+  /* ---------- Galería con visor ---------- */
+  function initGaleria() {
+    var lb = $('#lb'), items = $$('.gal-item'); if (!lb || !items.length) return;
+    var img = $('img', lb), cap = $('figcaption', lb), i = 0;
+    function show(n) {
+      i = (n + items.length) % items.length;
+      var src = $('img', items[i]);
+      img.src = src.currentSrc || src.src; img.alt = src.alt; cap.textContent = $('figcaption', items[i]).textContent;
+      img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+    }
+    function open(n) { show(n); if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', ''); document.body.style.overflow = 'hidden'; }
+    function close() { if (lb.open && lb.close) lb.close(); else lb.removeAttribute('open'); }
+    lb.addEventListener('close', function () { document.body.style.overflow = ''; });
+    items.forEach(function (it, n) { $('.gal-btn', it).addEventListener('click', function () { open(n); }); });
+    $('.lb-x', lb).addEventListener('click', close);
+    $('.lb-prev', lb).addEventListener('click', function () { show(i - 1); });
+    $('.lb-next', lb).addEventListener('click', function () { show(i + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+
   function initMisc() {
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   }
@@ -286,6 +310,7 @@
     safe(initForm, 'form');
     safe(initMenu, 'menu');
     safe(initMapa, 'mapa');
+    safe(initGaleria, 'galeria');
     safe(initMisc, 'misc');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
