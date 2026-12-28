@@ -86,7 +86,7 @@
       }
     }
     /* resalta el día de hoy en el horario */
-    var key = day >= 2 && day <= 5 ? 2 : day;
+    var key = day === 1 ? 1 : 2;
     var li = $('#horario li[data-d="' + key + '"]'); if (li) li.classList.add('is-today');
   }
 
@@ -219,6 +219,7 @@
       }
       var d = new Date(f.fecha.value + 'T12:00:00');
       if (d.getDay() === 1) { msg.textContent = 'Los lunes descansamos. Elige otro día, por favor.'; f.fecha.focus(); return; }
+      if (f.hora.value < '11:00' || f.hora.value > '17:00') { msg.textContent = 'Atendemos de 11:00 a 17:00. Elige una hora dentro de ese horario, por favor.'; f.hora.focus(); return; }
       var dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
       var fechaTxt = dias[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
       var texto = 'Hola Auge, quisiera reservar una mesa.\n' +

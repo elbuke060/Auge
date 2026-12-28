@@ -50,8 +50,7 @@
     "addressCountry": "PE"
   },
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Sunday"], "opens": "11:00", "closes": "17:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "11:00", "closes": "23:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "11:00", "closes": "17:00" }
   ],
   "potentialAction": {
     "@type": "ReserveAction",
@@ -70,7 +69,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/portada-ancha.webp?v=20261219d" media="(min-width: 768px)">
-<link rel="stylesheet" href="styles.css?v=20261228">
+<link rel="stylesheet" href="styles.css?v=20261228b">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -117,7 +116,7 @@
   <div class="menu-foot">
     <a href="#carta" data-carta class="btn btn-ghost btn-sm">Ver carta</a>
     <a href="https://wa.me/51967313717?text=Hola%20Auge%2C%20quisiera%20reservar%20una%20mesa." target="_blank" rel="noopener" class="btn btn-primary btn-sm">WhatsApp</a>
-    <p>Mar–Dom desde las 11:00 · Mirador de Carmen Alto, Cayma</p>
+    <p>Mar–Dom de 11:00 a 17:00 · Mirador de Carmen Alto, Cayma</p>
   </div>
 </nav>
 
@@ -165,7 +164,7 @@
     <div class="pillars">
       <div class="pillar reveal"><b><small>01</small>Cocina arequipeña</b><p>Ocopa, rocoto relleno, costillar y adobo los domingos. Recetas de picantería, servidas sin apuro.</p></div>
       <div class="pillar reveal"><b><small>02</small>Vista al Misti</b><p>Ventanales abiertos al valle y al volcán. Al caer la tarde, la ciudad se enciende abajo.</p></div>
-      <div class="pillar reveal"><b><small>03</small>Coctelería de la casa</b><p>Pisco sour, Queso helado Auge y Sunset en Auge, pensados para la hora del atardecer.</p></div>
+      <div class="pillar reveal"><b><small>03</small>Coctelería de la casa</b><p>Pisco sour, Queso helado Auge y Sunset en Auge, pensados para brindar frente al Misti.</p></div>
     </div>
   </div>
 </section>
@@ -247,16 +246,16 @@
 
 <!-- ============ Mirador ============ -->
 <section class="mirador" id="mirador">
-  <div class="mirador-bg"><img src="assets/img/mirador-noche.webp?v=20261219d" alt="Lámparas encendidas al atardecer en Auge" loading="lazy" data-parallax="0.18"></div>
+  <div class="mirador-bg"><img src="assets/img/mirador-noche.webp?v=20261219d" alt="Lámparas sobre las mesas de Auge frente a Arequipa" loading="lazy" data-parallax="0.18"></div>
   <div class="wrap">
     <span class="kicker reveal">El mirador</span>
-    <h2 class="reveal">Atardecer en Auge</h2>
-    <p class="reveal">Los sábados la cocina sigue abierta hasta tarde. Pide un Sunset en Auge mientras el Misti cambia de color y Arequipa se enciende a tus pies.</p>
+    <h2 class="reveal">Almuerzo frente al Misti</h2>
+    <p class="reveal">De martes a domingo, la mejor luz de Arequipa entra por los ventanales. Pide un Sunset en Auge con el Misti al frente y la ciudad a tus pies.</p>
     <div class="mirador-time reveal">
-      <div><b>23:00</b><span>Sábados</span></div>
-      <div><b>17:00</b><span>Mar a vie y dom</span></div>
+      <div><b>11:00</b><span>Abrimos</span></div>
+      <div><b>17:00</b><span>Cerramos</span></div>
     </div>
-    <a href="#reservas" class="btn btn-primary reveal">Reservar para el atardecer</a>
+    <a href="#reservas" class="btn btn-primary reveal">Reservar con vista</a>
   </div>
 </section>
 
@@ -288,7 +287,7 @@
       <div class="ev reveal"><b>Cumpleaños y aniversarios</b><p>Mesa larga con vista, torta y brindis de la casa.</p></div>
       <div class="ev reveal"><b>Empresas</b><p>Almuerzos de equipo, reuniones y cierres de año.</p></div>
       <div class="ev reveal"><b>Familia y amigos</b><p>Bautizos, despedidas, reencuentros y fiestas privadas.</p></div>
-      <div class="ev reveal"><b>Bodas y pedidas</b><p>Ceremonias íntimas y celebraciones al atardecer.</p></div>
+      <div class="ev reveal"><b>Bodas y pedidas</b><p>Ceremonias íntimas con el Misti de fondo.</p></div>
     </div>
     <div class="ev-cta reveal">
       <a class="btn btn-primary" href="https://wa.me/51967313717?text=Hola%20Auge%2C%20quisiera%20informaci%C3%B3n%20para%20reservar%20el%20local%20para%20un%20evento." target="_blank" rel="noopener">Cotizar mi evento por WhatsApp</a>
@@ -309,7 +308,7 @@
         <div class="field"><label for="f-personas">Personas</label>
           <select id="f-personas" name="personas"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 a 10</option><option>Más de 10</option></select></div>
         <div class="field"><label for="f-fecha">Fecha</label><input id="f-fecha" name="fecha" type="date" required></div>
-        <div class="field"><label for="f-hora">Hora</label><input id="f-hora" name="hora" type="time" min="11:00" max="22:00" value="13:00" required></div>
+        <div class="field"><label for="f-hora">Hora</label><input id="f-hora" name="hora" type="time" min="11:00" max="17:00" value="13:00" required></div>
         <div class="field full"><label for="f-nota">Ocasión o pedido especial (opcional)</label><input id="f-nota" name="nota" placeholder="Cumpleaños, mesa con vista…"></div>
         <div class="form-foot">
           <button type="submit" class="btn btn-primary">Reservar por WhatsApp</button>
@@ -322,9 +321,7 @@
       <div class="info reveal">
         <h3>Horario</h3>
         <ul class="horario" id="horario">
-          <li data-d="2"><span>Martes a viernes</span><span>11:00 – 17:00</span></li>
-          <li data-d="6"><span>Sábado</span><span>11:00 – 23:00</span></li>
-          <li data-d="0"><span>Domingo</span><span>11:00 – 17:00</span></li>
+          <li data-d="2"><span>Martes a domingo</span><span>11:00 – 17:00</span></li>
           <li data-d="1"><span>Lunes</span><span>Cerrado</span></li>
         </ul>
       </div>
@@ -392,8 +389,8 @@
   </div>
 </dialog>
 
-<script src="lib/manifest.js?v=20261218" defer></script>
+<script src="lib/manifest.js?v=20261228b" defer></script>
 <script src="lib/tarde.js?v=20261219d" defer></script>
-<script src="main.js?v=20261228" defer></script>
+<script src="main.js?v=20261228b" defer></script>
 </body>
 </html>
