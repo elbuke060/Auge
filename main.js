@@ -295,6 +295,17 @@
     lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
   }
 
+  /* ---------- WhatsApp flotante: se oculta donde ya hay botones de reserva ---------- */
+  function initWsp() {
+    if (!('IntersectionObserver' in window)) return;
+    var zones = [$('#reservas'), $('.footer')].filter(Boolean), on = new Set();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); });
+      document.body.classList.toggle('wsp-off', on.size > 0);
+    }, { threshold: 0 });
+    zones.forEach(function (z) { io.observe(z); });
+  }
+
   function initMisc() {
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   }
@@ -314,6 +325,7 @@
     safe(initMenu, 'menu');
     safe(initMapa, 'mapa');
     safe(initGaleria, 'galeria');
+    safe(initWsp, 'wsp');
     safe(initMisc, 'misc');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

@@ -867,10 +867,12 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/img/portada-ancha.webp?v=20261219d" imagesrcset="assets/img/portada-ancha-m.webp?v=20261228f 1200w, assets/img/portada-ancha.webp?v=20261219d 2160w" imagesizes="100vw" media="(min-width: 768px)">
 <link rel="preload" as="image" href="assets/img/portada-m.webp?v=20261228f" media="(max-width: 767px)" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=20261228f">
+<link rel="stylesheet" href="styles.css?v=20261228g">
 <script>document.documentElement.classList.remove('no-js');</script>
 </head>
 <body>
@@ -1071,7 +1073,6 @@
     <div class="gal" id="gal">
       <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: El salón"><img src="assets/galeria/salon-telas.webp?v=20261228d" srcset="assets/galeria/salon-telas-m.webp?v=20261228f 640w, assets/galeria/salon-telas.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Salón de Auge con techo de telas y ventanales hacia Arequipa" width="1080" height="1920" loading="lazy"></button><figcaption>El salón</figcaption></figure>
       <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Lámparas y plantas"><img src="assets/galeria/lamparas-plantas.webp?v=20261228d" srcset="assets/galeria/lamparas-plantas-m.webp?v=20261228f 640w, assets/galeria/lamparas-plantas.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Lámparas tejidas y plantas sobre las mesas de Auge" width="1080" height="958" loading="lazy"></button><figcaption>Lámparas y plantas</figcaption></figure>
-      <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Brindis frente al paisaje"><img src="assets/galeria/toast.webp?v=20261228d" srcset="assets/galeria/toast-m.webp?v=20261228f 600w, assets/galeria/toast.webp?v=20261228d 775w" sizes="(max-width: 767px) 48vw, 32vw" alt="Brindis con cócteles de la casa frente al paisaje" width="775" height="1164" loading="lazy"></button><figcaption>Brindis frente al paisaje</figcaption></figure>
       <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Junto al ventanal"><img src="assets/galeria/ventanal-aro.webp?v=20261228d" srcset="assets/galeria/ventanal-aro-m.webp?v=20261228f 640w, assets/galeria/ventanal-aro.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Mesa junto al ventanal con aro de plantas al atardecer" width="1080" height="1920" loading="lazy"></button><figcaption>Junto al ventanal</figcaption></figure>
       <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: Una mesa con vista"><img src="assets/galeria/amigas-mesa.webp?v=20261228d" srcset="assets/galeria/amigas-mesa-m.webp?v=20261228f 600w, assets/galeria/amigas-mesa.webp?v=20261228d 756w" sizes="(max-width: 767px) 48vw, 32vw" alt="Dos amigas brindando en una mesa de Auge" width="756" height="944" loading="lazy"></button><figcaption>Una mesa con vista</figcaption></figure>
       <figure class="gal-item reveal"><button type="button" class="gal-btn" aria-label="Ampliar: La mesa servida"><img src="assets/galeria/mesa-servida.webp?v=20261228d" srcset="assets/galeria/mesa-servida-m.webp?v=20261228f 640w, assets/galeria/mesa-servida.webp?v=20261228d 1080w" sizes="(max-width: 767px) 48vw, 32vw" alt="Mesa servida con cócteles, vino y un plato de la casa" width="1080" height="1920" loading="lazy"></button><figcaption>La mesa servida</figcaption></figure>
@@ -1242,6 +1243,6 @@
 
 <script src="lib/manifest.js?v=20261228b" defer></script>
 <script src="lib/tarde.js?v=20261228f" defer></script>
-<script src="main.js?v=20261228f" defer></script>
+<script src="main.js?v=20261228g" defer></script>
 </body>
 </html>

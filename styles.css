@@ -473,3 +473,16 @@ body.menu-open .menu li:nth-child(7) a { transition-delay: .42s; }
 .ev:hover .ev-img img { transform: scale(1.06); }
 @media (max-width: 767px) { .ev { padding-top: 0; } .ev-img { margin: 0 -.95rem .8rem; } }
 @media (max-width: 767px) { .hero-bg { background: var(--bg) url("assets/img/portada-m.webp?v=20261228f") center / cover no-repeat; } }
+
+/* ---------- Pulido de diseño ---------- */
+@media (min-width: 1200px) { body { font-size: 17px; } }
+.lead, .platos-head p { font-size: 1.06rem; }
+.kicker { color: var(--cream-2); }
+.wsp { transition: transform .35s var(--ease-out), opacity .35s, visibility .35s; bottom: max(1.2rem, env(safe-area-inset-bottom)); }
+body.wsp-off .wsp, body.menu-open .wsp, body.carta-open .wsp { opacity: 0; visibility: hidden; transform: scale(.8); }
+@media (max-width: 767px) {
+  .wsp { width: 48px; height: 48px; right: .9rem; }
+  .wsp svg { width: 23px; height: 23px; }
+  .hero-tint { background: linear-gradient(to bottom, rgba(11,36,56,.72) 0%, rgba(11,36,56,.35) 28%, rgba(11,36,56,.6) 52%, rgba(11,36,56,.97) 100%); }
+  .hero-sub { color: var(--cream); }
+}
