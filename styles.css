@@ -180,16 +180,6 @@ section { position: relative; }
 .mirador-time div b { display: block; font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1; color: var(--accent); }
 .mirador-time div span { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--cream-3); }
 
-/* Navidad */
-.navidad { background: linear-gradient(160deg, #0B3D4C, var(--bg-2)); }
-.navidad-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.navidad-img { border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; }
-.navidad-img img { width: 100%; height: 100%; object-fit: cover; }
-.navidad h2 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); margin: 1.1rem 0 1rem; }
-.navidad .lead { color: var(--cream-2); max-width: 40ch; margin-bottom: 2rem; }
-.nav-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 2.2rem; }
-.nav-opts h3 { font-size: 1.2rem; margin-bottom: .5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
-.nav-opts p { font-style: italic; font-size: .9rem; line-height: 1.8; color: var(--cream-2); }
 
 /* Reservas */
 .reserva-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
@@ -277,7 +267,6 @@ section { position: relative; }
   .dish-grid { grid-template-columns: repeat(2, 1fr); }
   .dish:nth-child(3n+2) { transform: none; }
   .dish:nth-child(2n) { transform: translateY(2rem); }
-  .nav-opts { grid-template-columns: 1fr; gap: 1rem; }
 }
 
 /* =================== Celular: composición propia =================== */
@@ -308,7 +297,7 @@ section { position: relative; }
   .mirador { min-height: 82svh; align-items: flex-end; padding-bottom: 3.5rem; }
   .mirador::after { background: linear-gradient(to top, rgba(11,36,56,.95) 15%, rgba(11,36,56,.35) 70%, rgba(11,36,56,.15)); }
 
-  .navidad-grid, .reserva-grid { grid-template-columns: 1fr; }
+  .reserva-grid { grid-template-columns: 1fr; }
   .form { grid-template-columns: 1fr; }
   .form-foot { flex-wrap: wrap; }
 
@@ -423,3 +412,16 @@ body.menu-open .nav { transform: none !important; background: transparent; }
 .mapa-load:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .rutas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .info .rutas a.btn { border: 1px solid rgba(244,239,227,.35); } .info .rutas a.btn:hover { color: var(--bg); background: var(--cream); }
+
+/* ---------- La carta (visible) ---------- */
+.carta-casa { background: linear-gradient(170deg, var(--bg-2), var(--bg)); }
+.cc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
+.cc-col h3 { font-size: 1.5rem; color: var(--accent); padding-bottom: .9rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+.cc-col ul { list-style: none; display: grid; gap: 1rem; }
+.cc-col li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; }
+.cc-col li span { font-size: 1rem; }
+.cc-col li i { flex: 1; min-width: 1rem; border-bottom: 1px dotted rgba(244,239,227,.35); transform: translateY(-4px); }
+.cc-col li b { font-weight: 500; color: var(--cream); }
+.cc-col li small { width: 100%; font-size: .82rem; font-style: italic; color: var(--cream-3); margin-top: .15rem; }
+@media (max-width: 1023px) { .cc-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .cc-grid { grid-template-columns: 1fr; } }
