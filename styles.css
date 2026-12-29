@@ -556,3 +556,7 @@ body.portal-on .nav-logo { opacity: 0; pointer-events: none; }
 #platos.is-hscroll .platos-cta { display: none; }
 #platos.is-hscroll .hs-bar { display: block; position: relative; height: 1px; background: var(--line); margin-top: clamp(1.6rem, 4vh, 2.6rem); max-width: 420px; }
 #platos.is-hscroll .hs-bar i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--hp, 0)); }
+.hero.is-portal:not(.is-entered) .portal-stage { cursor: pointer; }
+.portal-hint em { font-style: normal; }
+.portal-hint .ph-d { display: none; }
+@media (hover: hover) and (pointer: fine) { .portal-hint .ph-t { display: none; } .portal-hint .ph-d { display: inline; } }
