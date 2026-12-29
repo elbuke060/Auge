@@ -11,7 +11,8 @@
 
   /* ---------- Splash: se oculta al cargar (y a los 4 s como máximo) ---------- */
   function initSplash() {
-    var s = $('#splash'); if (!s) return;
+    var s = $('#splash');
+    if (!s) { var hh = $('.hero'); if (hh && !hh.classList.contains('is-portal')) hh.classList.add('is-in'); return; }
     var done = false;
     function hide() {
       if (done) return; done = true;
@@ -333,6 +334,37 @@
     }).catch(function () {});
   }
 
+  /* ---------- Platos en recorrido horizontal (solo computadora) ---------- */
+  function initHScroll() {
+    var sec = $('#platos'), grid = sec && $('.dish-grid', sec); if (!grid) return;
+    var mq = window.matchMedia('(min-width: 1024px) and (min-height: 600px)');
+    var dist = 0, cur = 0, target = 0, raf = null;
+    function measure() {
+      if (!mq.matches) { sec.classList.remove('is-hscroll'); sec.style.height = ''; grid.style.removeProperty('--hx'); return; }
+      sec.classList.add('is-hscroll');
+      var wrapLeft = grid.getBoundingClientRect().left - (parseFloat(getComputedStyle(grid).getPropertyValue('--hx')) || 0);
+      dist = Math.max(0, grid.scrollWidth - (window.innerWidth - wrapLeft) + wrapLeft * .6);
+      sec.style.height = (window.innerHeight + dist) + 'px';
+      tick();
+    }
+    function tick() {
+      if (!sec.classList.contains('is-hscroll')) return;
+      var r = sec.getBoundingClientRect();
+      target = dist ? Math.min(1, Math.max(0, -r.top / dist)) : 0;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+    function loop() {
+      raf = null; cur += (target - cur) * .14; if (Math.abs(target - cur) < .0004) cur = target;
+      grid.style.setProperty('--hx', (-cur * dist).toFixed(1) + 'px');
+      sec.style.setProperty('--hp', cur.toFixed(4));
+      if (cur !== target) raf = requestAnimationFrame(loop);
+    }
+    measure();
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+  }
+
   function initMisc() {
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
   }
@@ -354,6 +386,7 @@
     safe(initGaleria, 'galeria');
     safe(initWsp, 'wsp');
     safe(initOpiniones, 'opiniones');
+    safe(initHScroll, 'hscroll');
     safe(initMisc, 'misc');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

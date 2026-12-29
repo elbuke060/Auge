@@ -479,7 +479,7 @@ body.menu-open .menu li:nth-child(7) a { transition-delay: .42s; }
 .lead, .platos-head p { font-size: 1.06rem; }
 .kicker { color: var(--cream-2); }
 .wsp { transition: transform .35s var(--ease-out), opacity .35s, visibility .35s; bottom: max(1.2rem, env(safe-area-inset-bottom)); }
-body.wsp-off .wsp, body.menu-open .wsp, body.carta-open .wsp { opacity: 0; visibility: hidden; transform: scale(.8); }
+body.wsp-off .wsp, body.menu-open .wsp, body.carta-open .wsp, body.portal-on .wsp { opacity: 0; visibility: hidden; transform: scale(.8); }
 @media (max-width: 767px) {
   .wsp { width: 48px; height: 48px; right: .9rem; }
   .wsp svg { width: 23px; height: 23px; }
@@ -510,3 +510,49 @@ body.wsp-off .wsp, body.menu-open .wsp, body.carta-open .wsp { opacity: 0; visib
 .op-g { font-size: .8rem; color: var(--cream-3); }
 @media (max-width: 1023px) { .op-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 767px) { .op-grid { grid-template-columns: 1fr; } .op-score b { font-size: 2.6rem; } }
+
+/* =================== Portal: entrar al salón por la "A" =================== */
+.hero.portal { display: block; overflow: visible; min-height: 0; }
+.portal-stage { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; }
+.portal-mask, .portal-intro { display: none; }
+.hero.is-portal { height: 260vh; }
+.hero.is-portal .portal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
+.hero.is-portal .portal-mask { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.hero.is-portal .portal-mask.is-done { display: none; }
+.hero.is-portal .hero-bg { transform: scale(var(--bg-s, 1.18)); filter: brightness(var(--bg-b, .8)); will-change: transform; }
+.hero.is-portal .hero-inner, .hero.is-portal .hero-scroll { opacity: var(--hi, 0); transform: translateY(calc((1 - var(--hi, 0)) * 30px)); }
+.hero.is-portal .hero-inner { pointer-events: none; }
+.hero.is-portal.is-entered .hero-inner { pointer-events: auto; }
+.hero.is-portal .portal-intro { display: flex; position: absolute; inset: 0; z-index: 4; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(var(--nav-h) + 6vh) 5% 6vh; pointer-events: none; opacity: var(--io, 1); }
+.portal-kicker { margin-top: auto; padding-top: 58vh; font-size: .74rem; letter-spacing: .42em; text-transform: uppercase; color: var(--cream-2); text-align: center; animation: portalIn 1.4s .5s var(--ease-out) both; }
+.portal-hint { display: flex; flex-direction: column; align-items: center; gap: .9rem; font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--cream-3); animation: portalIn 1.4s .9s var(--ease-out) both; }
+.portal-hint span { width: 1px; height: 44px; background: var(--line); position: relative; overflow: hidden; }
+.portal-hint span::after { content: ""; position: absolute; inset: 0; background: var(--accent); animation: scrollLine 2.2s var(--ease-out) infinite; transform-origin: top; }
+@keyframes portalIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+body.portal-on .nav-logo { opacity: 0; pointer-events: none; }
+.nav-logo { transition: opacity .5s; }
+@media (max-width: 767px) {
+  .hero.is-portal { height: 230vh; }
+  .portal-kicker { padding-top: 52vh; font-size: .62rem; letter-spacing: .3em; line-height: 2; }
+}
+
+/* =================== Platos: recorrido horizontal (computadora) =================== */
+.dish-end, .hs-bar { display: none; }
+#platos { overflow-x: clip; }
+#platos.is-hscroll { padding: 0; }
+#platos.is-hscroll > .wrap { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+#platos.is-hscroll .platos-head { margin-bottom: clamp(1.4rem, 3.5vh, 2.6rem); }
+#platos.is-hscroll .dish-grid { display: flex; width: max-content; gap: clamp(1rem, 1.8vw, 1.8rem); transform: translate3d(var(--hx, 0px), 0, 0); counter-reset: dish; }
+#platos.is-hscroll .dish { flex: none; width: min(25vw, 44vh); counter-increment: dish; }
+#platos.is-hscroll .dish:nth-child(n) { transform: none; }
+#platos.is-hscroll .dish:nth-child(even) { margin-top: 6vh; }
+#platos.is-hscroll .dish:not(.dish-end)::before { content: counter(dish, decimal-leading-zero); position: absolute; top: 1rem; left: 1.2rem; z-index: 3; font-family: var(--display); font-size: 1.1rem; color: var(--cream); letter-spacing: .1em; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+#platos.is-hscroll .dish-end { display: flex; flex-direction: column; justify-content: flex-end; gap: .6rem; padding: 2rem; border: 1px solid var(--line); background: radial-gradient(120% 90% at 100% 0%, rgba(227,168,87,.18), transparent 60%), var(--bg-2); transition: border-color .4s, background .4s; }
+#platos.is-hscroll .dish-end:hover { border-color: var(--accent); }
+.dish-end span { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--cream-3); }
+.dish-end b { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 3vw, 2.8rem); line-height: 1.05; }
+.dish-end i { font-style: normal; font-size: 2.2rem; color: var(--accent); transition: transform .5s var(--ease-out); }
+.dish-end:hover i { transform: translateX(10px); }
+#platos.is-hscroll .platos-cta { display: none; }
+#platos.is-hscroll .hs-bar { display: block; position: relative; height: 1px; background: var(--line); margin-top: clamp(1.6rem, 4vh, 2.6rem); max-width: 420px; }
+#platos.is-hscroll .hs-bar i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--hp, 0)); }
